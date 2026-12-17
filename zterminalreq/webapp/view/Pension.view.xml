@@ -1,0 +1,36 @@
+<mvc:View controllerName="zterminalreq.controller.Pension"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Pension Application" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <headerContent>
+          <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{PensionLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{PensionLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <content>
+          <f:SimpleForm id="idPensionTypeform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+            <f:content>
+              <!-- <Label text="{i18n>RetirementDate}" required="true" wrapping="true"/>
+              <DatePicker width="50%" required="true" editable="true" change="onChangeRetirementDate" displayFormat="dd/MM/yyyy" id="idRetirementDate" valueFormat="dd.MM.yyyy" visible="true" dateValue="{path: 'oGlobalModel/RetirementDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"/> -->
+              <Label text="{i18n>PensionType}" required="true" />
+              <Select id="idPensionType" width="50%" change="onChangePensionType" selectedKey="{PensionLocalMDL>/PensionType}" items="{oPensionTypeModel>/PensionTypes}">
+                <core:Item key="{oPensionTypeModel>PensionType}" text="{oPensionTypeModel>PensionType}" />
+              </Select>
+            </f:content>
+          </f:SimpleForm>
+          <VBox alignContent="Center" alignItems="Center" justifyContent="Center">
+            <Button text="Apply" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+          </VBox>
+        </content>
+      </Page>
+    </pages>
+  </App>
+</mvc:View>
