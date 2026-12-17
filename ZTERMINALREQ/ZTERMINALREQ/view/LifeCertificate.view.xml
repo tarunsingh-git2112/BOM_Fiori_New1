@@ -1,0 +1,252 @@
+<mvc:View controllerName="zterminalreq.controller.LifeCertificate"
+  xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+  xmlns:f="sap.ui.layout.form"
+  xmlns:uxap="sap.uxap"
+  xmlns="sap.m"
+  xmlns:layout="sap.ui.layout"
+  xmlns:core="sap.ui.core"
+  xmlns:semantic="sap.f.semantic">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Life Certificate Application" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <headerContent>
+          <Button type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" visible="{FPLocalMDL>/fullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" visible="{FPLocalMDL>/exitFullScreen}" enabled="{= ${device>/system/phone} ? false : true }"/>
+          <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }"/>
+        </headerContent>
+        <IconTabBar>
+          <items>
+            <IconTabFilter text="Application Request" key="Request">
+              <VBox id="idEnterPF">
+                <f:SimpleForm id="idPensionTypeform" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+                  <f:content>
+                    <Label text="Employee PF No" wrapping="true"/>
+                    <Input id="idPFNo" type="Text" placeholder="Employee PF No ..." showSuggestion="false" valueHelpRequest="onValueHelpWithSuggestionsRequested"
+						showValueHelp="true" value=""  change="onVHCostCtrChange"  width="40%" />
+                  </f:content>
+                </f:SimpleForm >
+                 
+           
+                <Label/>
+                <FlexBox alignContent="Center" alignItems="Center" justifyContent="Center">
+                  <Button id="idApply" text="Apply" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+                  <Button id="idEdit" text="Edit" press="onPressEdit" type="Emphasized" class="sapUiSizeCompact" />
+                </FlexBox>
+              </VBox>
+               
+              <VBox id="idApplication"  >
+               <f:SimpleForm id="idPfDetails" visible="false" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+            " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false">
+             <f:content>
+             <Label text="Name"/>
+           <Input id="idName" class="sapUiTinyMarginBottom" width="40%" editable="false"/>
+           <Label text="Pension Paying Branch"/>
+           <Input id="idBranch" width="40%" editable="false"/>
+            </f:content>
+         </f:SimpleForm >
+             
+            <VBox alignContent="Center" alignItems="Center" justifyContent="Center">
+             <f:SimpleForm id="idLifeCertType" visible="false" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+             <f:content>
+            <RadioButtonGroup id="rbg2" columns="2" selectedIndex="2" select="fnChangeLifeCertificateType" class="sapUiTinyMarginBottom" visible="true">
+			<RadioButton id="RB2-1" text="Life certificate for pensioner" />
+			<RadioButton id="RB2-2" text="Life Certificate for Family" />
+		    </RadioButtonGroup>
+            </f:content>
+         </f:SimpleForm >
+       </VBox>
+         
+         <f:SimpleForm id="idLcModeCombo" visible="false" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+ <f:content>
+        <Label text="LC Mode"/>
+        	<ComboBox id="idLcMode" width="14rem" selectionChange="fnChangeLife">
+				<core:ListItem key="JEEVAN PRAMAN" text="JEEVAN PRAMAN"/>
+                <core:ListItem key="MANUAL SUBMISSION" text="MANUAL SUBMISSION" />
+			</ComboBox>
+        
+         </f:content>
+         </f:SimpleForm>
+                       
+                
+                
+                <f:SimpleForm visible="false" id="idJeevan" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4
+                    " labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                     	<f:title>
+				        <core:Title text="Jeevan Praman" />
+                        </f:title>
+                      <f:content>
+                      <Label text="Start Date" required="true"/>
+                        <DatePicker id="idjpStartDate"  value="" width="12rem" displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy" change="fnChangeStartDate"/>
+                         <Label text="End Date" required="true"/>
+                        <DatePicker id="idjDate"   editable="false" displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy"  width="12rem"  />
+                    <Label text="LC Submission Date"/>
+                        <DatePicker id="idjpLcSubDate" width="12rem" editable="false"/>
+                         <Label text="Reference Number" required="true"/>
+                        <Input id="idjpRefNum" value="" width="12rem" />
+                          </f:content>
+                        </f:SimpleForm>
+
+
+                        <f:SimpleForm visible="false" id="idManualSubmission" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                     	<f:title>
+				        <core:Title text="Jeevan Praman" />
+                        </f:title>
+                      <f:content>
+                      <Label text="Start Date" required="true"/>
+                        <DatePicker id="idManStartDate" value="" width="12rem" displayFormat="dd/MM/yyyy"  valueFormat="dd-MM-yyyy" change="fnChangeStartDate"/>
+                         <Label text="End Date" required="true"/>
+                        <DatePicker id="idMaDate"  editable="false"  displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy" width="12rem" />
+                        <Label text="LC Submission Date"/>
+                        <DatePicker id="idManLcSubDate" width="12rem" editable="false"/>
+                        <Label text="Reference Number" required="true"/>
+                        <Input id="idManRefNum" value="" width="12rem" />
+                         <Label text="Family Pensioner Date Of Birth" required="true"/>
+                        <DatePicker id="idDob" value="" width="12rem" change="fnChangeDob" displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy"/>
+                        <Label text="Family Pensioner Name" required="true"/>
+                        <Input id="idNomName" value="" width="12rem" editable="false" />
+                        <Label text="Nominee Aadhar Number" />
+                        <Input id="idNomAAdhar" value="" width="12rem" change="onAadharValidate_Nominee"/>
+                         <Label text="Relation With Pensioner" required="true"/>
+                        <Input id="idRelationPens" value="" width="12rem" editable="false"/>
+                        <Label text="Is nominee Minor" required="true"/>
+                       	<RadioButtonGroup id="idNominee" columns="2" selectedIndex="2" select="fnChangeNominee" class="sapUiMediumMarginBottom">
+                            <RadioButton id="idYes" text="YES" />
+                            <RadioButton id="idNo" text="NO" />
+	                	</RadioButtonGroup>
+                        <!-- <Label text="Remarks"/> 
+                        <TextArea id="idRemarks" value="" width="12rem" /> -->
+                          </f:content>
+                           </f:SimpleForm>
+
+                             <f:SimpleForm visible="false" id="idGuardianDetails" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                     	<f:title>
+				        <core:Title text="Guardian Details" />
+                        </f:title>
+                      <f:content>
+                         <Label text="Name" />
+                        <Input id="idGuardName" value="" width="12rem"/>
+                         <Label text="Relation" />
+                        <Input id="idGuarRelation" value="" width="12rem" />
+                         <Label text="Aadhar Number" />
+                        <Input  id="idGuardAadharNum" value="" width="12rem" change="onAadharValidate_Guardian"/>
+                         <Label text="Contact Number" />
+                        <Input id="idGuardContNum" value="" width="12rem" change="onValidateContact"/>
+                          </f:content>
+                           </f:SimpleForm>
+
+                        <f:SimpleForm visible="false" id="idManualDetails" editable="true" layout="ResponsiveGridLayout" labelSpanXL="5" labelSpanL="5" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" class="formHiddenTitle">
+                     	<f:title>
+				        <core:Title text="Manual Submission" />
+                        </f:title>
+                      <f:content>
+                        <Label text="Start Date" required="true"/>
+                        <DatePicker id="idManSubStartDate" value="" width="12rem"  displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy" change="fnChangeStartDate"/>
+                         <Label text="End Date" required="true"/>
+                        <DatePicker id="idMaEndDate" editable="false" displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy" width="12rem" />
+                        <Label text="LC Submission Date"/>
+                        <DatePicker id="idManSubLcSubDate" width="12rem" editable="false"/>
+                         <Label text="Pension Paying Branch Code"/>
+                        <Input id="idBranchCode" value="" width="12rem" editable="false"/>
+                         <Label text="Pension Paying Branch Name"/>
+                        <Input id="idBranchName" value="" width="12rem" editable="false"/>
+                         <Label text="Family Pensioner Date Of Birth" required="true"/>
+                        <DatePicker id="idManualDob" value="" width="12rem" change="fnChangeDob" displayFormat="dd/MM/yyyy" valueFormat="dd-MM-yyyy"/>
+                        <Label text="Family Pensioner Name" required="true"/>
+                        <Input id="idManualNomName" value="" width="12rem" editable="false" />
+                        <Label text="Relation With Pensioner" required="true"/>
+                        <Input id="idRelationManualPens" value="" width="12rem" editable="false"/>
+                       
+                         <Label text="Officer PF No"/>
+                        <Input  id="idOfficePFNo" value="" width="12rem" editable="false"/>
+                         <Label text="Officer Name"/>
+                        <Input id="idOfficeName" value="" width="12rem" editable="false"/>
+                        <Label text="Officer Remark"/>
+                        <TextArea id="idRemarks" value="" width="12rem" editable="true"/>
+                          </f:content>
+                           </f:SimpleForm>
+
+              </VBox>
+             <UploadCollection id="UploadCollection"
+                                   visible="false"
+                                    maximumFilenameLength="55"
+                                        maximumFileSize="10"
+                                        multiple="true"
+                                        sameFilenameAllowed="true"
+                                        instantUpload="false"
+                                        fileType="pdf,jpg"
+                                        noDataDescription="Drop files or use the &quot;Add&quot; button to keep files (PDF / JPG) ready for upload"
+                                        change="onAttachmentPress"
+                                        fileDeleted="onFileDeleted"
+                                        filenameLengthExceed="onFilenameLengthExceed"
+                                        fileSizeExceed="onFileSizeExceed"
+                                        typeMissmatch="onTypeMissmatch"
+                                        uploadComplete="onUploadComplete"
+                                        beforeUploadStarts="onBeforeUploadStarts"
+                                        uploadEnabled="true">
+                                       
+									</UploadCollection>
+            </IconTabFilter>
+            <IconTabFilter text="Request History" key="History">
+              <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{historyMDL>/}">
+                <columns>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>PF Number}" />
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>Request Id}" wrapping="true" />
+                  </Column>
+                   <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>Request Type}" wrapping="true" />
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>Processed Date}" wrapping="true" />
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>Approval Date}" wrapping="true" />
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>Request Status}" wrapping="true"/>
+                  </Column>
+                  <!-- <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>RequestStatus}" wrapping="true" />
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>CBSStatus}" wrapping="true"/>
+                  </Column>
+                  <Column minScreenWidth="Phone" demandPopin="true">
+                    <Text text="{i18n>RejectReason}" wrapping="true" />
+                  </Column> -->
+                </columns>
+                <items>
+                  <ColumnListItem>
+                    <cells>
+                      <Text text="{historyMDL>Pernr}"></Text>
+                      <Text text="{historyMDL>RequestId}"/>
+                      <Text text="{historyMDL>Type}"/>
+                      <Text text="{path:'historyMDL>ProcessedDate', formatter:'zterminalreq.model.formatter.dateFormat'}"></Text>
+                      <Text text="{path:'historyMDL>ApprovalDate', formatter:'zterminalreq.model.formatter.dateFormat'}" />
+                      <Text text="{path:'historyMDL>ReqStatus',formatter:'zterminalreq.model.formatter.status'}"></Text>
+                     
+                    </cells>
+                  </ColumnListItem>
+                </items>
+              </Table>
+            </IconTabFilter>
+          </items>
+        </IconTabBar>
+        <footer>
+          <Bar design="Auto">
+            <contentRight>
+              <Button id="idCancel" type="Emphasized" visible="false" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/>
+              <Button id="idSubmit" type="Emphasized" visible="false" text="{i18n>Submit}" press="fnFinalSubmit" class="sapUiSizeCompact"/>
+              </contentRight>
+          </Bar>
+        </footer>
+      </Page>
+    </pages>
+  </App>
+  
+</mvc:View>
