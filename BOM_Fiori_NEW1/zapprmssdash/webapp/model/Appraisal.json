@@ -1,0 +1,23 @@
+{
+    "TileData": [
+        {
+            "header": "Appraisal Authority Assignment",
+            "icon": "sap-icon://private",
+            "Semantic": "ZAppraisal",
+            "Action": "authorityAssign",
+            "group": "Appraisal"
+        },
+        {
+            "header": "Performance Appraisal",
+            "icon": "sap-icon://add-employee",
+            "Semantic": "ZAppraisal",
+            "Action": "approve"
+        },
+        {
+            "header": "Probation Confirmation Process",
+            "icon": "sap-icon://decision",
+            "Semantic": "ZProbation",
+            "Action": "approve"
+        }
+    ]
+}
