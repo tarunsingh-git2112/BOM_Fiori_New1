@@ -1,0 +1,23 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog contentWidth="30rem" title="Zone ">
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="idzTable"
+		items="{/ZCDS_C_HR_PERNR_F4}" >
+        	
+		<ColumnListItem id="idTemplate" press="onPressConfirm" type="Active"> 
+		<cells>
+				<Text text="{PERNR}"/>
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="5rem">
+				<header>
+					<Text text="PF NO"/>
+				</header>
+			</Column>
+		
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="onPressCancel"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>

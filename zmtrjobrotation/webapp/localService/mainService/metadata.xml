@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="http://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZTR_JOB_ROTATION_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="OtherPernr"/>
+                    <PropertyRef Name="Flag"/>
+                </Key>
+                <Property Name="Indicator" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Indicator" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OtherPernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreDesignation" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Position" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Position" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobFamilyCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="JobFamilyCode" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobFamilyName" Type="Edm.String" Nullable="false" MaxLength="45" sap:unicode="false" sap:label="JobFamilyName" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Category" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Category" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Flag" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Flag for 1st n 2nd screen" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Error" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Error" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Inf9014" Relationship="ZTR_JOB_ROTATION_SRV.HeaderTo9014" FromRole="FromRole_HeaderTo9014" ToRole="ToRole_HeaderTo9014"/>
+                <NavigationProperty Name="JobItemSet" Relationship="ZTR_JOB_ROTATION_SRV.AssoHeaderToItem" FromRole="FromRole_AssoHeaderToItem" ToRole="ToRole_AssoHeaderToItem"/>
+            </EntityType>
+            <EntityType Name="JobItem" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="SrNo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreDesignation" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JOBFAMCODE" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="JOB_FAM_CODE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JOBCODE" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="JOB_CODE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JOBFAMNAME" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="JOB_FAM_NAME" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JOBROLE" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="JOB_ROLE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CREATEDDATE" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="CREATEDDATE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValidFrom" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="ValidFrom" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ValidTo" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="ValidTo" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="JobStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="JOB_STATUS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SENSITIVE" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="SENSITIVE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Edit" Type="Edm.Boolean" Nullable="false" sap:unicode="false" sap:label="Edit" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="INF9014" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Endda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Begda" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbzone" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Transferred Zone" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbbranch" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Transferred Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cadre" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ZCDS_B_TR_JOB_ROLEType" sap:label="F4 For job code n job roles" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="job_code"/>
+                </Key>
+                <Property Name="job_code" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:label="Job Code"/>
+                <Property Name="office_type" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Office type"/>
+                <Property Name="job_role" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Job Role"/>
+                <Property Name="job_fam_code" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:label="Job Family Code"/>
+                <Property Name="job_fam_name" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Job Family Name"/>
+                <Property Name="sensitive" Type="Edm.String" MaxLength="1" sap:display-format="UpperCase" sap:label="SENSITIVE"/>
+            </EntityType>
+            <Association Name="HeaderTo9014" sap:content-version="1">
+                <End Type="ZTR_JOB_ROTATION_SRV.Header" Multiplicity="1" Role="FromRole_HeaderTo9014"/>
+                <End Type="ZTR_JOB_ROTATION_SRV.INF9014" Multiplicity="*" Role="ToRole_HeaderTo9014"/>
+            </Association>
+            <Association Name="AssoHeaderToItem" sap:content-version="1">
+                <End Type="ZTR_JOB_ROTATION_SRV.Header" Multiplicity="1" Role="FromRole_AssoHeaderToItem"/>
+                <End Type="ZTR_JOB_ROTATION_SRV.JobItem" Multiplicity="*" Role="ToRole_AssoHeaderToItem"/>
+            </Association>
+            <EntityContainer Name="ZTR_JOB_ROTATION_SRV_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ZCDS_B_TR_JOB_ROLE" EntityType="ZTR_JOB_ROTATION_SRV.ZCDS_B_TR_JOB_ROLEType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="HeaderSet" EntityType="ZTR_JOB_ROTATION_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="JobItemSet" EntityType="ZTR_JOB_ROTATION_SRV.JobItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="INF9014Set" EntityType="ZTR_JOB_ROTATION_SRV.INF9014" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="AssoHeaderToItemSet" Association="ZTR_JOB_ROTATION_SRV.AssoHeaderToItem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_AssoHeaderToItem"/>
+                    <End EntitySet="JobItemSet" Role="ToRole_AssoHeaderToItem"/>
+                </AssociationSet>
+                <AssociationSet Name="HeaderTo9014Set" Association="ZTR_JOB_ROTATION_SRV.HeaderTo9014" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_HeaderTo9014"/>
+                    <End EntitySet="INF9014Set" Role="ToRole_HeaderTo9014"/>
+                </AssociationSet>
+            </EntityContainer>
+            <Annotations Target="ZTR_JOB_ROTATION_SRV.ZTR_JOB_ROTATION_SRV_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Aggregation.ApplySupported">
+                    <Record>
+                        <PropertyValue Property="Transformations">
+                            <Collection>
+                                <String>aggregate</String>
+                                <String>groupby</String>
+                                <String>filter</String>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="Rollup" EnumMember="None"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_JOB_ROTATION_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_JOB_ROTATION_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

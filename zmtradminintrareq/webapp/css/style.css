@@ -1,0 +1,3 @@
+.disabledInput input.sapMInputBaseInner {
+    pointer-events: none;
+}

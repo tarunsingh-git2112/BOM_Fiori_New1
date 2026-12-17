@@ -1,0 +1,376 @@
+<mvc:View controllerName="zmtrdeputationin.controller.Deputation" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic" xmlns:ui="sap.ui.table" xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <uxap:ObjectPageLayout useIconTabBar="true" id="ObjectPageLayout" class="sapUiSizeCompact" showTitleInHeaderContent="true" alwaysShowContentHeader="false" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle>
+                    <uxap:expandedHeading>
+                        <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <Title text="Name:{oDeputaionHModel>/Ename} " />
+                        </FlexBox>
+                    </uxap:expandedHeading>
+                    <uxap:snappedHeading>
+                        <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                            <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                <Title text="Name:{oDeputaionHModel>/Ename} " class="color" />
+                            </FlexBox>
+                        </FlexBox>
+                    </uxap:snappedHeading>
+                    <uxap:expandedContent>
+                        <Title text="PF NUMBER:{oDeputaionHModel>/Pernr} " wrapping="true" />
+                    </uxap:expandedContent>
+                    <uxap:snappedContent>
+                        <Title text="PF NUMBER:{oDeputaionHModel>/Pernr} " wrapping="true" />
+                    </uxap:snappedContent>
+                    <uxap:actions>
+                        <!-- <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button> -->
+                    </uxap:actions>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+            <uxap:headerContent>
+                <HBox justifyContent="SpaceBetween">
+                    <FlexBox justifyContent="SpaceBetween">
+                        <VBox>
+                            <Text text="Branch:{oDeputaionHModel>/Zbranch}" />
+                            <Text text="Zone:{oDeputaionHModel>/Zzone}" />
+                            <Text text="Cadre:{oDeputaionHModel>/Zcadre} " />
+                        </VBox>
+                    </FlexBox>
+                </HBox>
+            </uxap:headerContent>
+            <uxap:sections>
+                <uxap:ObjectPageSection showTitle="false" title="Create Request">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="idSub1">
+                            <f:SimpleForm id="SimpleFormDisplay354" editable="true" layout="ResponsiveGridLayout" visible="{=${oDeputaionHModel>/Error}.length>0?false:true}">
+                                <f:content>
+                                    <!-- <Label text="Employee No" required="true"></Label>
+                      <Input id="idEmpNo"  width="25%" change="onpernrChange" value=""></Input> -->
+                                    <Label text="Employee No" required="true" />
+                                    <Input id="idEmp_No" editable="{=${oDeputaionHModel>/Error}.length>0?false:true}"  valueHelpRequest="onValueHelpWithSuggestionsRequestedPF" value="{oItemModel>/Pernr}" showValueHelp="true" valueHelpOnly="true" />
+                                    <Label text="Employee Name" />
+                                    <Text id="tName" text="{oItemModel>/Ename}" />
+                                    <Label text="Employee Zone" />
+                                    <Text id="tEZone" text="{oItemModel>/Zzone_text}" />
+                                    <Label text="Employee Branch" />
+                                    <Text id="tEBranch" text="{oItemModel>/Zbranch_text}" />
+                                    <Label text="Employee Cadre" />
+                                    <Text id="tECadre" text="{oItemModel>/Zcadre_text}" />
+                                    <Label id="idRefType" text="Request Type" required="true" />
+                                    <ComboBox id="idRef"  change="onChangeType" selectedKey="{oItemModel>/RequestType}" items="{oLocalNewModel>/RequestType}">
+                                        <core:Item key="{oLocalNewModel>key}" text="{oLocalNewModel>text}" />
+                                    </ComboBox>
+                                    <Label id="idoldReq" text="Previous Request Id" required="true" />
+                                    <Input id="idoReq" value="{oItemModel>/RefRequestId}" change="onChangeReqId" />
+                                    <Label text="Deputation From Date" required="true" />
+                                    <DatePicker
+                                        id="idFDate"
+                                        editable="{=${oDeputaionHModel>/Error}.length>0?false:true}"
+                                        value="{path:'oItemModel>/ZdepuStartDt',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'} }"
+                                        change="onDateChange"
+                                        displayFormat="dd/MM/yyyy"
+                                        valueFormat="dd/MM/yyyy"
+                                      
+                                    />
+                                    <Label text="Deputation To Date" required="true" />
+                                    <DatePicker
+                                        id="idTDate"
+                                        editable="{=${oDeputaionHModel>/Error}.length>0?false:true}"
+                                        value="{path:'oItemModel>/ZdepuEndDt',  type: 'sap.ui.model.type.DateTime', formatOptions: { UTC:true, pattern: 'dd-MM-yyyy'} }"
+                                        change="onDateChange"
+                                        displayFormat="dd/MM/yyyy"
+                                        valueFormat="dd/MM/yyyy"
+                                        width="30%"
+                                    />
+                                    <Label text="Deputation Zone" required="true" />
+                                    <!-- <Text text="{oItemModel>/ZdepuZoneCode}"  visible="{=${oDeputaionHModel>/Zdesignation}==='STAFF OFFICER'?true:false}"></Text> -->
+                                    <Input id="idDZone" value="{oItemModel>/ZdepuZoneName}" width="30%" editable="{=${oDeputaionHModel>/Zdesignation}==='STAFF OFFICER'?false:true}" showValueHelp="true" valueHelpRequest="onF4Search($event, 'Z')" valueHelpOnly="true" />
+                                    <Label text="Deputation Branch" required="true" />
+                                    <Input id="idBranch" value="{oItemModel>/ZdeputedBranchName}" enabled="{=${oItemModel>/ZdepuZoneCode}.length>1?true:false}" width="30%" showValueHelp="true" valueHelpRequest="onF4Search($event, 'B')" valueHelpOnly="true" />
+                                    <Label text="Deputation Department" required="true" />
+                                    <Input
+                                        id="idDepartment"
+                                        value="{path:'oItemModel>/zdepuounitname',formatter:'.formatter.makeEmpty'}"
+                                        width="30%"
+                                        enabled="{=${oItemModel>/ZdeputedBranchCode}.length>1?true:false}"
+                                        showValueHelp="true"
+                                        valueHelpRequest="onF4Search($event, 'D')"
+                                        valueHelpOnly="true"
+                                    />
+                                     <!-- enabled="{=${oItemModel>/ZdeputedBranchCode}.length>1?true:false}" -->
+                                      <!-- value="{path:'oItemModel>/zdepuounitname',formatter:'.formatter.makeEmpty'}" -->
+
+                                    <!-- <Label text="Deputation Reason" ></Label>
+                     <Select id="idReason"  width="25%"  change="onChangeReason" selectedKey="">
+                        <core:Item key="" text="" />
+                      </Select> -->
+                                    <Label text="Deputation Reason" />
+                                    <TextArea id="idTextBox" liveChange="onTextAreaChange" maxLength="50" width="30%" value="{oItemModel>/ZdepuReason}" />
+                                    <Label text="TA/DA" />
+                                    <ComboBox id="idTA" width="30%" change="onChangeTA" selectedKey="{oItemModel>/Zta_da}" items="{oLocalModel>/TA}">
+                                        <core:Item key="{oLocalModel>key}" text="{oLocalModel>text}" />
+                                    </ComboBox>
+                                </f:content>
+                            </f:SimpleForm>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+                <uxap:ObjectPageSection id="ObjectPageSectionHistory" titleUppercase="false" title="History">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="History" titleUppercase="false">
+                            <uxap:blocks>
+                                <ScrollContainer width="100%" horizontal="true" vertical="false" focusable="true">
+                                    <!-- <Table id="idClaimHistoryTable" mode="SingleSelectLeft" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{HistoryModel>/}"
+                                        selectionChange="onHistoryTableSelChange" width="100%">
+                                            <columns>
+                                                <Column  width="6rem">
+                                                    <Text text="Order Date " />
+                                                </Column>
+                                                    <Column  width="7rem">
+                                                    <Text text="Request Id " />
+                                                </Column>
+                                                <Column  width="6rem">
+                                                    <Text  text="Request Type" />
+                                                </Column>
+                                                  <Column  width="7rem">
+                                                    <Text  text="Previous REQ ID" />
+                                                </Column>
+
+                                                <Column id="Column7" width="5rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="PF No" />   
+                                                  </Column>
+                                                     <Column  width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Employee Name" />
+                                                </Column>
+                                                <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true" visible="{=${oDeputaionHModel>/Zdesignation}==='STAFF OFFICER'?false:true}">
+                                                    <Text  text="Current Zone " />
+                                                </Column>
+                                                 <Column  width="7rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Current Branch  " />
+                                                </Column>
+                                                 <Column  width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputation Start Date  " />
+                                                </Column>
+                                                  <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputation End Date " />
+                                                </Column>
+                                                     <Column  width="7rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputed Zone  " />
+                                                </Column>
+                                                     <Column  width="8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputed Branch" />
+                                                </Column>
+                                                  <Column  width="8.8rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text  text="Deputed Department  " />
+                                                </Column>                                                  
+                                                    <Column  width="5rem">.
+                                                    <Text  text="Status" />
+                                                   </Column>
+
+                                                <Column id="Column14" minScreenWidth="Tablet" width="6rem" demandPopin="true">
+                                                    <Text id="Text9" text="Comments " />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem id="ColumnListItem1">
+                                                    <cells>
+                                                    <Text text="{path:'HistoryModel>ZdepuOrderIssueDt',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />                               
+                                                       <Text  text="{HistoryModel>RequestId}" />
+                                                      <Text  text="{HistoryModel>RequestType}" />
+                                                        <Text  text="{HistoryModel>RefRequestId}" />
+                                                        <Text id="PfNo" text="{HistoryModel>Pernr}" />
+                                                      <Text text="{HistoryModel>Ename}" />
+                                                         <Text text="{HistoryModel>Zzone_text}" />
+                                                      <Text text="{HistoryModel>Zbranch_text}" />
+                                                       <Text text="{path:'HistoryModel>ZdepuStartDt',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                       <Text text="{path:'HistoryModel>ZdepuEndDt',type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"/>
+                                                        <Text text="{HistoryModel>ZdepuZoneName}" />
+                                                        <Text  text="{HistoryModel>ZdeputedBranchName}" />
+                                                        <Text  text="{HistoryModel>zdepuounitname}" />
+                                                        <Text text="{path:'HistoryModel>zreqStatus',formatter: '.onStatus'}" />
+                                                        <Text text="{HistoryModel>Zcomment}" />
+
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table> -->
+                                    <ui:Table visibleRowCountMode="Auto" rowHeight="50" id="idClaimHistoryTable" selectionMode="None" class="sapUiSizeCompact" rows="{HistoryModel>/}" rowSelectionChange="" enableSelectAll="false" width="100%">
+                                        <ui:extension>
+                                            <OverflowToolbar>
+                                                <content>
+                                                    <ToolbarSpacer />
+                                                    <SearchField width="30%" liveChange="onSearchTable" />
+                                                </content>
+                                            </OverflowToolbar>
+                                        </ui:extension>
+
+                                        <ui:columns>
+                                            <ui:Column width="3.2rem">
+                                                <Text text="" />
+                                                <ui:template>
+                                                    <RadioButton select="onPress" tooltip="Cancel the Request" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="6rem" filterProperty="ZdepuOrderIssueDt" defaultFilterOperator="Contains" sortProperty="ZdepuOrderIssueDt">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZdepuOrderIssueDt", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZdepuOrderIssueDt"}' />
+                                                </ui:customData>
+                                                <Text text="Order Date" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>ZdepuOrderIssueDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column width="7rem" filterProperty="RequestId" defaultFilterOperator="Contains" sortProperty="RequestId">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>RequestId"}' />
+                                                </ui:customData>
+                                                <Text text="Request Id" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>RequestId}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                              <ui:Column width="6rem" sortProperty="RequestType" filterProperty="RequestType" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>RequestType", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>RequestType"}' />
+                                                </ui:customData>
+                                                <Text text="Request Type" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>RequestType}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="7rem" sortProperty="RefRequestId" filterProperty="RefRequestId" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>RefRequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>RefRequestId}' />
+                                                </ui:customData>
+                                                <Text text="Previous REQ ID" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>RefRequestId}" />
+                                                </ui:template>
+                                            </ui:Column>                                           
+
+                                            <ui:Column  sortProperty="Pernr" filterProperty="Pernr" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Pernr"}' />
+                                                </ui:customData>
+                                                <Text text="PF Number" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>Pernr}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column sortProperty="Ename" filterProperty="Ename" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Ename", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Ename"}' />
+                                                </ui:customData>
+                                                <Text text="Employee Name " />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>Ename}" />
+                                                </ui:template>
+                                            </ui:Column>
+
+                                            <ui:Column  width="7rem" filterProperty="Zzone_text" defaultFilterOperator="Contains" sortProperty="Zzone_text">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Zzone_text", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Zzone_text"}' />
+                                                </ui:customData>
+                                                <Text text="Current Zone" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>Zzone_text}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="6.2rem" filterProperty="Zbranch_text" defaultFilterOperator="Contains" sortProperty="Zbranch_text">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Zbranch_text", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Zbranch_text}' />
+                                                </ui:customData>
+                                                <Text text="Current Branch" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>Zbranch_text}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="6.3rem" sortProperty="ZdepuStartDt" filterProperty="ZdepuStartDt" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZdepuStartDt", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZdepuStartDt"}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Start Date " />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>ZdepuStartDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="6.3rem" sortProperty="ZdepuEndDt" filterProperty="ZdepuEndDt" defaultFilterOperator="Contains">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZdepuEndDt", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZdepuEndDt"}' />
+                                                </ui:customData>
+                                                <Text text="Deputation End Date" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>ZdepuEndDt}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column  filterProperty="ZdepuZoneName" defaultFilterOperator="Contains" sortProperty="ZdepuZoneName">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZdepuZoneName", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZdepuZoneName}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Zone" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>ZdepuZoneName}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="8rem" filterProperty="ZdeputedBranchName" defaultFilterOperator="Contains" sortProperty="ZdeputedBranchName">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>ZdeputedBranchName", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>ZdeputedBranchName}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Branch" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>ZdeputedBranchName}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column width="8rem" filterProperty="zdepuounitname" defaultFilterOperator="Contains" sortProperty="zdepuounitname">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>zdepuounitname", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>zdepuounitname}' />
+                                                </ui:customData>
+                                                <Text text="Deputation Department" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>zdepuounitname}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column  width="6.3rem" filterProperty="zreqStatus" defaultFilterOperator="Contains" sortProperty="zreqStatus">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>zreqStatus", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>zreqStatus}' />
+                                                </ui:customData>
+                                                <Text text="Status" />
+                                                <ui:template>
+                                                    <!-- <Text text="{path:'HistoryModel>zreqStatus',formatter: '.onStatus'}" /> -->
+                                                  <ObjectStatus text="{path:'HistoryModel>zreqStatus',formatter:'.onStatus'}" state="{path:'HistoryModel>zreqStatus',formatter:'.State'}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                            <ui:Column  filterProperty="Zcomment" defaultFilterOperator="Contains" sortProperty="Zcomment">
+                                                <ui:customData>
+                                                    <core:CustomData key="p13nData" value='\{"columnKey": "HistoryModel>Zcomment", "maxLength": "","columnIndex":"0", "leadingProperty": "HistoryModel>Zcomment}' />
+                                                </ui:customData>
+                                                <Text text="Comments" />
+                                                <ui:template>
+                                                    <Text text="{HistoryModel>Zcomment}" />
+                                                </ui:template>
+                                            </ui:Column>
+                                        </ui:columns>
+                                    </ui:Table>
+                                </ScrollContainer>
+                            </uxap:blocks>
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+        <footer>
+            <Bar design="Auto">
+                <contentMiddle />
+                <contentRight>
+                    <Button id="id_BtnSubmit" type="Accept" text="{i18n>Release}" enabled="{oLocalModel>/Btn}" press="onPressRelease" class="sapUiSizeCompact" visible="{=${oDeputaionHModel>/Error}.length>0?false:true}" />
+                    <!-- <Button visible="true" id="id_BtnCancel" type="Reject" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact"/> -->
+                    <Button visible="false" enabled="false" id="idBtnCancel" type="Reject" text="Cancel" press="onSubmitHistory($event,'C')" class="sapUiSizeCompact" />
+                    <Button visible="false" enabled="false" id="idBtnSubmit" type="Accept" text="Submit" press="onSubmitHistory($event,'U')" class="sapUiSizeCompact" />
+                </contentRight>
+            </Bar>
+        </footer>
+    </Page>
+</mvc:View>

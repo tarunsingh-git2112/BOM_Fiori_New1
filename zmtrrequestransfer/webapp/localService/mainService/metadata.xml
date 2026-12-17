@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZTR_GW_REQUEST_TRANSFER_APPR_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Header" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Name" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Empl./appl.name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreName" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Error" Type="Edm.String" Nullable="false" MaxLength="512" sap:unicode="false" sap:label="Character 512" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Transfer" Relationship="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.HeaderToTransfer" FromRole="FromRole_HeaderToTransfer" ToRole="ToRole_HeaderToTransfer"/>
+            </EntityType>
+            <EntityType Name="Transfer" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Request Id" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TransferType" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Type of Transfer Ord" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestedByPernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Requested by" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="Request Status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovalStatus" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Approval status" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqTrType" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Request Transfer Typ" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqTrRefReqid" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Request Transfer Ref" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sname" Type="Edm.String" Nullable="false" MaxLength="30" sap:unicode="false" sap:label="Last/First Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneCluster" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Cluster" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zonal Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Bank Branch Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zcadre" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Cadre Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CadreDesignation" Type="Edm.String" Nullable="false" MaxLength="255" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Created on" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Persk" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="EE subgroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PerskText" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Persk text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Age" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="First Payment Age" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Sbgru" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Challenge group" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Error" Type="Edm.String" Nullable="false" MaxLength="512" sap:unicode="false" sap:label="Character 512" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Reason" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReasonText" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone1" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone2" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText2" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="ZONE TEXT 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone3" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText3" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone4" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText4" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone5" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone5" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText5" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 5" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone6" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone6" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText6" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 6" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone7" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone7" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText7" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 7" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone8" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone8" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText8" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 8" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone9" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone9" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText9" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 9" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zzone10" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Zone10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ZoneText10" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Zone Text 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch1" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText1" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch2" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText2" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch3" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText3" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch4" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText4" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch5" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch5" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText5" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 5" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch6" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch6" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText6" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 6" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch7" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch7" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText7" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 7" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch8" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch8" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText8" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 8" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch9" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch9" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText9" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 9" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Zbranch10" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="Branch10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="BranchText10" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Branch Name 10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom1" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration1" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText1" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom2" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration2" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText2" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom3" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration3" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText3" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom4" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration4" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText4" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom5" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration5" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText5" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom6" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration6" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText6" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom7" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration7" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText7" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom8" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration8" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText8" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom9" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration9" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText9" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglom10" Type="Edm.String" Nullable="false" MaxLength="4" sap:unicode="false" sap:label="City Agglomeration10" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CityAgglomText10" Type="Edm.String" Nullable="false" MaxLength="60" sap:unicode="false" sap:label="City Agglomeration" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approver1Comments" Type="Edm.String" Nullable="false" MaxLength="250" sap:unicode="false" sap:label="Remarks/comments/Tex" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approver2Comments" Type="Edm.String" Nullable="false" MaxLength="250" sap:unicode="false" sap:label="Remarks/comments/Tex" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Approver3Comments" Type="Edm.String" Nullable="false" MaxLength="250" sap:unicode="false" sap:label="Remarks/comments/Tex" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="RequestId"/>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="FileName"/>
+                </Key>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="REQUEST ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FileName" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="File Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CreateTime" Type="Edm.Time" Precision="0" sap:unicode="false" sap:label="Field of type TIMS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Value" Type="Edm.Binary" Nullable="false" sap:unicode="false" sap:label="Binary String" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Mime Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Url" Type="Edm.String" Nullable="false" MaxLength="400" sap:unicode="false" sap:label="URI" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="History" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="RequestId" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="REQUEST ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProcessedDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApprovalDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="LAST_APPROVED_DATE" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Type" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ReqStatus" Type="Edm.String" Nullable="false" MaxLength="1" sap:unicode="false" sap:label="REQUEST_STATUS" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TransferOrderDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="HeaderToTransfer" sap:content-version="1">
+                <End Type="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.Header" Multiplicity="1" Role="FromRole_HeaderToTransfer"/>
+                <End Type="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.Transfer" Multiplicity="*" Role="ToRole_HeaderToTransfer"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_HeaderToTransfer">
+                        <PropertyRef Name="Pernr"/>
+                    </Principal>
+                    <Dependent Role="ToRole_HeaderToTransfer">
+                        <PropertyRef Name="Pernr"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZTR_GW_REQUEST_TRANSFER_APPR_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="HeaderSet" EntityType="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.Header" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="TransferSet" EntityType="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.Transfer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="HistorySet" EntityType="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.History" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="HeaderToTransferSet" Association="ZTR_GW_REQUEST_TRANSFER_APPR_SRV.HeaderToTransfer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="HeaderSet" Role="FromRole_HeaderToTransfer"/>
+                    <End EntitySet="TransferSet" Role="ToRole_HeaderToTransfer"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_GW_REQUEST_TRANSFER_APPR_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZTR_GW_REQUEST_TRANSFER_APPR_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

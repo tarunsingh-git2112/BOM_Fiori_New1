@@ -1,0 +1,27 @@
+{
+      "Pernr": "",
+      "RequestId": "",
+      "Ename": "",
+      "Zcadre": "",
+      "Zcadre_text": "",
+      "Zzone": "",
+      "Zzone_text": "",
+      "Zbranch": "",
+      "Zbranch_text": "",
+      "ZdeputationOrderNo": "",
+      "ZdepuOrderIssueDt": null,
+      "ZdepuStartDt": null,
+      "ZdepuEndDt": null,
+      "ZdepuZoneName": "",
+      "ZdepuZoneCode": "",
+      "ZdeputedBranchName": "",
+      "ZdeputedBranchCode": "",
+      "Zdepuorgunit": "",
+      "zdepuounitname": "",
+      "ZdepuReason": "",
+      "ZdepuReasonDesc": "",
+      "Zta_da": "",
+      "ZpunchingDate": null,
+      "ZrepatActSdate": null
+    
+  }

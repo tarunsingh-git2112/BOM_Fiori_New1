@@ -1,0 +1,912 @@
+<mvc:View controllerName="zmtrhomass.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc" 
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar">
+
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="false" showNavButton="false" 
+                title="HO Transfer Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			        preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <!-- <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser"></Button>
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser"></Button>
+                                </FlexBox>
+                            </uxap:actions> -->
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {HOTransferLocalMDL>/Name}"/>
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {HOTransferLocalMDL>/Name}"/>
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {HOTransferLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {HOTransferLocalMDL>/Pernr}" wrapping="true"/>
+                            </uxap:snappedContent>
+                            <uxap:actions>
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                            <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                                <ObjectStatus id="ObjectStatus1" text="Cadre: {HOTransferLocalMDL>/CadreDesignation} ({HOTransferLocalMDL>/CadreCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                                <ObjectStatus id="ObjectStatus2" text="Zone: {HOTransferLocalMDL>/ZoneText} ({HOTransferLocalMDL>/ZoneCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+
+                            <FlexBox id="FlexBox2" justifyContent="Start">
+                                <!-- <ObjectStatus id="ObjectStatus3" text="Account No: {HOTransferLocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/> -->
+                                <ObjectStatus id="ObjectStatus4" text="Branch: {HOTransferLocalMDL>/BranchText} ({HOTransferLocalMDL>/BranchCode})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox>
+                            
+
+                            <!-- <FlexBox justifyContent="Start">
+                                <ObjectStatus text="Position: {HOTransferLocalMDL>/Zposition}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox> -->
+                        <!-- </layout:VerticalLayout> -->
+                    </uxap:headerContent>
+                    <uxap:sections>
+
+                        <uxap:ObjectPageSection id="ObjectPageSectionFirst" titleUppercase="false" title="Create Mass TO" visible="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" title="Create Mass TO" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <!-- <HBox justifyContent="Start">
+                                                <MultiInput id="idSelPernr" placeholder="Select Employee" showSuggestion="true" valueHelpRequest="onValueHelpPernr"
+                                                    showValueHelp="true" value="{HOTransferLocalMDL>/Zperson}" valueHelpOnly="false"/>
+                                                <Button id="idGoButton" text="Go" type="Emphasized" press="onPressGo" class="sapUiSizeCompact sapUiSmallMarginBegin"/>
+                                            </HBox> -->
+                                            <HBox justifyContent="SpaceBetween">
+                                                <HBox >
+                                                <Button id="idOfficer" text="Officer"  press="_onOfficerOfficePress" class="sapUiSmallMarginBottom"/>
+                                                <Button id="idAward" text="Award Staff"  press="_onOfficerAwardPress" class="sapUiSmallMarginBottom"/>
+                                                    <!-- <SegmentedButton id="idEmpSelection" selectedKey="{HOTransferLocalMDL>/OfficerAwardFlag}" selectionChange="_onOfficerAwardPress" class="sapUiSmallMarginBottom">
+                                                        <items>
+                                                            <SegmentedButtonItem id="idOfficer" text="Officer" width="100px" key="O" />
+                                                            <SegmentedButtonItem id="idAward" text="Award Staff" width="100px" key="A" />
+                                                        </items>
+                                                    </SegmentedButton> -->
+                                                </HBox>
+                                                 <HBox justifyContent="Inherit" >
+                                                    <MultiInput id="idSelPernr" visible="false" width="100%" placeholder="Select Employee" showSuggestion="true" valueHelpRequest="onValueHelpPernr"
+                                                        showValueHelp="true" value="{HOTransferLocalMDL>/Zperson}" valueHelpOnly="false"/>
+                                                    <Button id="idGoButton" visible="false" text="Go" type="Emphasized" press="onPressGo" class="sapUiSizeCompact sapUiSmallMarginBegin"/>
+                                                </HBox>
+                                            </HBox>
+
+                                            <t:Table id="idOfficerCreateMassTOTable" rows="{OfficerItemModel>/}" selectionMode="None" rowSelectionChange = "" visible="false">
+                                                <t:extension>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title  text="Items ({HOTransferLocalMDL>/Count})"/>
+                                                            <ToolbarSpacer />
+                                                             <Text  visible="false" id="idtableText" text=""></Text>
+                                                            <ToolbarSpacer />
+                                                           
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+                                
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings highlight="{path: 'OfficerItemModel>MessageType', formatter: 'zmtrhomass.model.formatter.setStatus'}" highlightText="{OfficerItemModel>Message}"/>
+                                                </t:rowSettingsTemplate>
+
+                                                <t:columns>
+                                                    <t:Column width="11rem" autoResizable="true">
+                                                        <Text text="Status"/>
+                                                        <t:template>
+                                                            <!-- <ObjectStatus text="" icon="" state="Success" class="sapUiSizeCompact"/> -->
+                                                            <Text text="{OfficerItemModel>Message}" tooltip="{OfficerItemModel>Message}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="8rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>TransferOrder", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>TransferOrder"}'/>
+                                                        </t:customData>
+                                                        <Text text="Transfer Order ID"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>TransferOrder}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="5rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Pernr"}'/>
+                                                        </t:customData>
+                                                        <Text text="PF No"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>Pernr}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="13rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Sname", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Sname"}'/>
+                                                        </t:customData>
+                                                        <Text text="Name"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>Sname}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zcadre", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zcadre"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Cadre"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>CadreDesignation} ({OfficerItemModel>Zcadre})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zzone", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zzone"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Zone"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>ZoneText} ({OfficerItemModel>Zzone})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column >
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zbranch", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zbranch"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Branch"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>BranchText} ({OfficerItemModel>Zbranch})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column >
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Plans", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Plans"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Position"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>McStext} ({OfficerItemModel>Plans})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" >
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ZzoneBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ZzoneBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Zone"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewZone" placeholder="Select Zone" showSuggestion="true" valueHelpRequest="onValueHelpNewZone"
+                                                                showValueHelp="true" value="{OfficerItemModel>ZzoneBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ZbranchBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ZbranchBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Branch"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewBranch" placeholder="Select Branch" showSuggestion="true" valueHelpRequest="onValueHelpNewBranch" editable="{OfficerItemModel>EditBranch}"
+                                                                showValueHelp="true" value="{OfficerItemModel>ZbranchBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column  autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>DeptBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>DeptBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Department"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewDepartment" placeholder="Select Department" showSuggestion="true" valueHelpRequest="onValueHelpNewDepartment" editable="{OfficerItemModel>EditDepartment}"
+                                                                showValueHelp="true" value="{OfficerItemModel>DeptBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>PlansBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>PlansBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Position"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewPosition" placeholder="Select Position" showSuggestion="true" valueHelpRequest="onValueHelpNewPosition" editable="{OfficerItemModel>EditPosition}"
+                                                                showValueHelp="true" value="{OfficerItemModel>PlansBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true" visible="{HOTransferLocalMDL>/AwardVisible}">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>CityAgglomeration", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>CityAgglomeration"}'/>
+                                                        </t:customData>
+                                                        <Text text="City Agglomeration"/>
+                                                        <t:template>
+                                                            <MultiInput id="idCityAgglomeration" placeholder="Select City" showSuggestion="true" valueHelpRequest="onValueHelpCityAgglomeration" editable="{OfficerItemModel>EditCity}"
+                                                                showValueHelp="true" value="{OfficerItemModel>CityAgglomeration}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>JoinDate", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>JoinDate"}'/>
+                                                        </t:customData>
+                                                        <Text text="Joining Date"/>
+                                                        <t:template>
+                                                            <DatePicker id="idJoinDate"   value="{path: 'OfficerItemModel>JoinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"  displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                                                change="onActionJoinDate" class="disabledInput"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ManualTransfer", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ManualTransfer"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer"/>
+                                                        <t:template>
+                                                            <ComboBox id="idManualtransfer" selectedKey="{OfficerItemModel>ManualTransfer}" change="onActionManualTransfer">
+                                                                <core:Item key="YES" text="YES"/>
+                                                                <core:Item key="NO" text="NO"/>
+                                                            </ComboBox>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ManualTraComm", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ManualTraComm"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer Comments"/>
+                                                        <t:template>
+                                                            <TextArea id="idComments" placeholder="Enter Text" growing="true" growingMaxLines="4"
+                                                                value="{OfficerItemModel>ManualTraComm}" width="100%" rows="1" maxLength="250"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    
+                                                </t:columns>
+                                            </t:Table>
+
+                                            <Text text="" />
+                                            <MessageStrip id="idMessageupload" text="Only one attachment is allowed with File-Type as .PNG and .JPG" type="Warning"
+										        showIcon="true" showCloseButton="false" visible="false"/>
+
+                                            <UploadCollection
+                                            visible="false"
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"/>
+
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSectionRequest" titleUppercase="false" title="Admin Create Mass TO">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionRequest" title="Admin Create Mass TO" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+
+                                            <HBox justifyContent="SpaceBetween">
+                                                <HBox >
+                                                <Button id="idOfficer_Request" text="Officer"  press="_onOfficerAwardRequestPress" class="sapUiSmallMarginBottom"/>
+                                                <Button id="idAward_Request" text="Award Staff" width="100px" press="_onOfficerAwardRequestPress" class="sapUiSmallMarginBottom"/>
+                                                    <!-- <SegmentedButton id="idEmpSelection" selectedKey="{HOTransferLocalMDL>/OfficerAwardFlag}" selectionChange="_onOfficerAwardPress" class="sapUiSmallMarginBottom">
+                                                        <items>
+                                                            <SegmentedButtonItem id="idOfficer" text="Officer" width="100px" key="O" />
+                                                            <SegmentedButtonItem id="idAward" text="Award Staff" width="100px" key="A" />
+                                                        </items>
+                                                    </SegmentedButton> -->
+                                                </HBox>
+                                                <HBox justifyContent="Inherit" >
+                                                    <MultiInput id="idSelPernr_Request" visible="false" width="100%" placeholder="Select Employee" showSuggestion="true" valueHelpRequest="onValueHelpPernrRequest"
+                                                        showValueHelp="true" value="{HOTransferLocalMDL>/Zperson}" valueHelpOnly="false"/>
+                                                    <Button id="idGoButton_Request" visible="false" text="Go" type="Emphasized" press="onPressRequestGo" class="sapUiSizeCompact sapUiSmallMarginBegin"/>
+                                                </HBox>
+                                                <HBox justifyContent="Inherit">
+                                                    <!-- <Button id="idDownloadTemplate" press="onExportTemplate" icon="sap-icon://download" text="Download Template" type="Emphasized" tooltip="Download Template" visible="true"/> -->
+                                                    <Text text="  "/>
+                                                    <u:FileUploader id="idfileUploader" sameFilenameAllowed="true" fileType="XLSX,xlsx" tooltip="Upload Data from Excel" iconOnly="false" icon="sap-icon://upload"
+						                                visible="false" change="ImportToCSVTemplateTable"/>
+                                                </HBox>
+                                            </HBox>
+
+                                            <t:Table id="idOfficerCreateMassTORequestTable" rows="{OfficerRequestItemModel>/}" selectionMode="None" rowSelectionChange = "" visible="false">
+                                                <t:extension>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title  text="Items ({HOTransferLocalMDL>/Count})"/>
+                                                            <ToolbarSpacer />
+                                                            <Text  visible="false" id="idtableTextRequest" text=""></Text>
+                                                            <ToolbarSpacer />
+                                                            <Button id="idDownloadTemplate_Table" press="onExportTemplate_Table" icon="sap-icon://download" text="Export to Excel" tooltip="Export to Excel" visible="false"/>
+                                                           
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings highlight="{path: 'OfficerRequestItemModel>MessageType', formatter: 'zmtrhomass.model.formatter.setStatus'}" highlightText="{OfficerRequestItemModel>Message}"/>
+                                                </t:rowSettingsTemplate>
+
+                                                <t:columns>
+                                                    <t:Column width="11rem" autoResizable="true">
+                                                        <Text text="Status"/>
+                                                        <t:template>
+                                                            <!-- <ObjectStatus text="" icon="" state="Success" class="sapUiSizeCompact"/> -->
+                                                            <Text text="{OfficerRequestItemModel>Message}" tooltip="{OfficerRequestItemModel>Message}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="8rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>TransferOrder", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>TransferOrder"}'/>
+                                                        </t:customData>
+                                                        <Text text="Transfer Order ID"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>TransferOrder}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="8rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>RequestId", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>RequestId"}'/>
+                                                        </t:customData>
+                                                        <Text text="Request ID"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>RequestId}" tooltip="{OfficerRequestItemModel>RequestId}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="5rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Pernr"}'/>
+                                                        </t:customData>
+                                                        <Text text="PF No"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>Pernr}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="13rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Sname", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Sname"}'/>
+                                                        </t:customData>
+                                                        <Text text="Name"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>Sname}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Zcadre", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Zcadre"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Cadre"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>CadreDesignation} ({OfficerRequestItemModel>Zcadre})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Zzone", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Zzone"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Zone"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>ZoneText} ({OfficerRequestItemModel>Zzone})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Zbranch", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Zbranch"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Branch"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>BranchText} ({OfficerRequestItemModel>Zbranch})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>Plans", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>Plans"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Position"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>McStext} ({OfficerRequestItemModel>Plans})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ZbranchBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ZbranchBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Branch"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewBranch_forRequest" placeholder="Select Branch" showSuggestion="true" valueHelpRequest="onValueHelpNewBranch_forRequest" editable="true"
+                                                                showValueHelp="true" value="{OfficerRequestItemModel>ZbranchBfRep}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ZbranchBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ZbranchBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Branch Text"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>ZbranchBfRepText}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ZzoneBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ZzoneBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Zone"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewZone_forRequest" placeholder="Select Zone" showSuggestion="true" valueHelpRequest="onValueHelpNewZone_forRequest" editable="true"
+                                                                showValueHelp="true" value="{OfficerRequestItemModel>ZzoneBfRep}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="12rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ZzoneBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ZzoneBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Zone Text"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>ZzoneBfRepText}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>DeptBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>DeptBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Department"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewDepartment_forRequest" placeholder="Select Department" showSuggestion="true" valueHelpRequest="onValueHelpNewDepartment_forRequest" editable="true"
+                                                                showValueHelp="true" value="{OfficerRequestItemModel>DeptBfRep}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>DeptBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>DeptBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Department Text"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>DeptBfRepText}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>PlansBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>PlansBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Position"/>
+                                                        <t:template>
+                                                            <MultiInput id="idNewPosition_forRequest" placeholder="Select Position" showSuggestion="true" valueHelpRequest="onValueHelpNewPosition_forRequest" editable="true"
+                                                                showValueHelp="true" value="{OfficerRequestItemModel>PlansBfRep}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>PlansBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>PlansBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Position Text"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerRequestItemModel>PlansBfRepText}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column id="idColumnCityAgglomeration_forRequest" width="14rem" autoResizable="true" visible="false">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>CityAgglomeration", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>CityAgglomeration"}'/>
+                                                        </t:customData>
+                                                        <Text text="City Agglomeration"/>
+                                                        <t:template>
+                                                            <MultiInput id="idCityAgglomeration_forRequest" placeholder="Select City" showSuggestion="true" valueHelpRequest="onValueHelpCityAgglomeration_forRequest" editable="true"
+                                                                showValueHelp="true" value="{OfficerRequestItemModel>CityAgglomeration}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>JoinDate", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>JoinDate"}'/>
+                                                        </t:customData>
+                                                        <Text text="Joining Date"/>
+                                                        <t:template>
+                                                            <DatePicker id="idJoinDate_forRequest"   value="{path: 'OfficerRequestItemModel>JoinDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"  displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                                                change="onActionJoinDate_forRequest" class="disabledInput"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column id="idColumnDeploymentAllowance_forRequest" width="11rem" autoResizable="true" visible="false">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>DeployFlag", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>DeployFlag"}'/>
+                                                        </t:customData>
+                                                        <Text text="Deployment Allowance"/>
+                                                        <t:template>
+                                                            <Select id="idDeploymentAllowance_forRequest" selectedKey="{OfficerRequestItemModel>DeployFlag}">
+                                                                <core:Item key="NO" text="NO"/>
+                                                                <core:Item key="YES" text="YES"/>
+                                                            </Select>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ManualTransfer", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ManualTransfer"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer"/>
+                                                        <t:template>
+                                                            <ComboBox id="idManualtransfer_forRequest" selectedKey="{OfficerRequestItemModel>ManualTransfer}" change="onActionManualTransfer_forRequest">
+                                                                <core:Item key="YES" text="YES"/>
+                                                                <core:Item key="NO" text="NO"/>
+                                                            </ComboBox>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerRequestItemModel>ManualTraComm", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerRequestItemModel>ManualTraComm"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer Comments"/>
+                                                        <t:template>
+                                                            <TextArea id="idComments_forRequest" placeholder="Enter Text" growing="true" growingMaxLines="4"
+                                                                value="{OfficerRequestItemModel>ManualTraComm}" width="100%" rows="1" maxLength="250"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    
+                                                </t:columns>
+                                            </t:Table>
+
+                                            <Text text="" />
+                                            <MessageStrip id="idMessageupload_forRequest" text="Only one attachment is allowed with File-Type as .PNG and .JPG" type="Warning"
+										        showIcon="true" showCloseButton="false" visible="false"/>
+
+                                            <UploadCollection
+                                                visible="false"
+                                                id="UploadCollection_forRequest"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts" 
+                                                uploadEnabled="true"/>
+
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Change Mass Represented TO" visible="false">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Change Mass Represented TO" titleUppercase="false">
+                                    <uxap:blocks>
+                                         <t:Table id="idOfficerMassRepresentedTOTable" rows="{OfficerItemModel>/}" selectionMode="None" rowSelectionChange = "">
+                                                <t:extension>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Items ({HOTransferLocalMDL>/Count})"/>
+                                                            <ToolbarSpacer />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </t:extension>
+
+                                                <t:rowSettingsTemplate>
+                                                    <t:RowSettings highlight="{path: 'OfficerItemModel>MessageType', formatter: 'zmtrhomass.model.formatter.setStatus'}" highlightText="{OfficerItemModel>Message}"/>
+                                                </t:rowSettingsTemplate>
+
+                                                <t:columns>
+                                                    <t:Column width="11rem" autoResizable="true">
+                                                        <Text text="Status"/>
+                                                        <t:template>
+                                                            <!-- <ObjectStatus text="" icon="" state="Success" class="sapUiSizeCompact"/> -->
+                                                            <Text text="{OfficerItemModel>Message}" tooltip="{OfficerItemModel>Message}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="11rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>TransferOrder", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>TransferOrder"}'/>
+                                                        </t:customData>
+                                                        <Text text="Transfer Order ID"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>TransferOrder}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="5rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Pernr"}'/>
+                                                        </t:customData>
+                                                        <Text text="PF No"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>Pernr}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="13rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Sname", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Sname"}'/>
+                                                        </t:customData>
+                                                        <Text text="Name"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>Sname}" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zcadre", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zcadre"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Cadre"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>CadreDesignation} ({OfficerItemModel>Zcadre})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zzone", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zzone"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Zone"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>ZoneText} ({OfficerItemModel>Zzone})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Zbranch", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Zbranch"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Branch"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>BranchText} ({OfficerItemModel>Zbranch})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>Plans", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>Plans"}'/>
+                                                        </t:customData>
+                                                        <Text text="Current Position"/>
+                                                        <t:template>
+                                                            <Text text="{OfficerItemModel>McStext} ({OfficerItemModel>Plans})" wrapping="false"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ZzoneBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ZzoneBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Zone"/>
+                                                        <t:template>
+                                                            <MultiInput id="idMassRepresentedNewZone" placeholder="Select Zone" showSuggestion="true" valueHelpRequest="onValueHelpNewZone"
+                                                                showValueHelp="true" value="{OfficerItemModel>ZzoneBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ZbranchBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ZbranchBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Branch"/>
+                                                        <t:template>
+                                                            <MultiInput id="idMassRepresentedNewBranch" placeholder="Select Branch" showSuggestion="true" valueHelpRequest="onValueHelpNewBranch" editable="{OfficerItemModel>EditBranch}"
+                                                                showValueHelp="true" value="{OfficerItemModel>ZbranchBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>DeptBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>DeptBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Department"/>
+                                                        <t:template>
+                                                            <MultiInput id="idMassRepresentedNewDepartment" placeholder="Select Department" showSuggestion="true" valueHelpRequest="onValueHelpNewDepartment" editable="{OfficerItemModel>EditDepartment}"
+                                                                showValueHelp="true" value="{OfficerItemModel>DeptBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>PlansBfRep", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>PlansBfRep"}'/>
+                                                        </t:customData>
+                                                        <Text text="New Position"/>
+                                                        <t:template>
+                                                            <MultiInput id="idMassRepresentedNewPosition" placeholder="Select Position" showSuggestion="true" valueHelpRequest="onValueHelpNewPosition" editable="{OfficerItemModel>EditPosition}"
+                                                                showValueHelp="true" value="{OfficerItemModel>PlansBfRepText}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true" visible="{HOTransferLocalMDL>/AwardVisible}">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>CityAgglomeration", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>CityAgglomeration"}'/>
+                                                        </t:customData>
+                                                        <Text text="City Agglomeration"/>
+                                                        <t:template>
+                                                            <MultiInput id="idMassRepresentedCityAgglomeration" placeholder="Select City" showSuggestion="true" valueHelpRequest="onValueHelpCityAgglomeration" editable="true"
+                                                                showValueHelp="true" value="{OfficerItemModel>CityAgglomeration}" valueHelpOnly="true"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>JoinDate", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>JoinDate"}'/>
+                                                        </t:customData>
+                                                        <Text text="Joining Date"/>
+                                                        <t:template>
+                                                            <DatePicker id="idMassRepresentedJoinDate" value="{OfficerItemModel>JoinDate}" displayFormat="dd-MM-yyyy" valueFormat="yyyy-MM-dd"
+                                                                change="onActionJoinDate" class="disabledInput"/>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="9rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ManualTransfer", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ManualTransfer"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer"/>
+                                                        <t:template>
+                                                            <ComboBox id="idMassRepresentedManualtransfer" selectedKey="{OfficerItemModel>ManualTransfer}" change="onActionManualTransfer">
+                                                                <core:Item key="YES" text="YES"/>
+                                                                <core:Item key="NO" text="NO"/>
+                                                            </ComboBox>
+                                                        </t:template>
+                                                    </t:Column>
+
+                                                    <t:Column width="14rem" autoResizable="true">
+                                                        <t:customData>
+                                                            <core:CustomData key="p13nData" value='\{"columnKey": "OfficerItemModel>ManualTraComm", "maxLength": "","columnIndex":"0", "leadingProperty": "OfficerItemModel>ManualTraComm"}'/>
+                                                        </t:customData>
+                                                        <Text text="Manual Transfer Comments"/>
+                                                        <t:template>
+                                                            <TextArea id="idMassRepresentedComments" placeholder="Enter Text" growing="true" growingMaxLines="4"
+                                                                value="{OfficerItemModel>ManualTraComm}" width="100%" rows="1" maxLength="250"/>
+                                                        </t:template>
+                                                    </t:Column>
+                                                    
+                                                </t:columns>
+                                            </t:Table>
+
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                         <uxap:ObjectPageSection id="ObjectPageSectionHistory" titleUppercase="false" title="History" >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionHistory" title="History" titleUppercase="false">
+                                    <uxap:blocks>
+                                         <Table mode="SingleSelectLeft" id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{HOTransferHistoryMDL>/results}"
+                                            selectionChange="onSelectionHistoryItemCancel">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <!-- <Title text="Pending List ({WelfareHeaderLocalMDL>/PendingListCount})" level="H2"/> -->
+                                                        <ToolbarSpacer/>
+                                                        <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField>
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Request ID}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="PF No" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Request Date}" />
+                                                </Column>                                   
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Approved Date}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Type}" />
+                                                </Column>
+                                                <Column minScreenWidth="Phone" demandPopin="true">
+                                                    <Text text="{i18n>Request Status}" />
+                                                </Column>
+                                                
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{HOTransferHistoryMDL>RequestId}"></Text>
+                                                        <Text text="{HOTransferHistoryMDL>Pernr}"></Text>
+                                                        <Text text="{path: 'HOTransferHistoryMDL>ProcessedDate', formatter: 'zmtrhomass.model.formatter.formatDate'}"></Text>
+                                                        <Text text="{path: 'HOTransferHistoryMDL>ApprovalDate', formatter: 'zmtrhomass.model.formatter.formatDate'}"></Text>
+                                                        <Text text="{HOTransferHistoryMDL>Type}"></Text>
+                                                        <Text text="{path: 'HOTransferHistoryMDL>ReqStatus', formatter: 'zmtrhomass.model.formatter.fnStatus'}"></Text>
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentLeft>
+                            <Button id="idDownloadTemplate" press="onExportTemplate" icon="sap-icon://download" text="Download Template" type="Emphasized" tooltip="Download Template" visible="false"/>
+                        </contentLeft>
+                        <contentMiddle />
+                        <contentRight>
+                            <Button visible="{HOTransferLocalMDL>/ValidateVisible}" id="idBtnValidate" type="Emphasized" text="Validate" press="onPressSubmit" class="sapUiSizeCompact"/>
+                            <Button visible="{HOTransferLocalMDL>/SubmitVisible}" id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" class="sapUiSizeCompact" enabled="{HOTransferLocalMDL>/SubmitEnable}"/>
+
+                            <Button visible="false" id="idBtnRequestValidate" type="Emphasized" text="Validate" press="onPressRequestSubmit" class="sapUiSizeCompact"/>
+                            <Button visible="false" id="idBtnRequestSubmit" type="Accept" text="Submit" press="onPressRequestSubmit" class="sapUiSizeCompact"/>
+
+                            <Button visible="false" id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancelBtn" class="sapUiSizeCompact"/>
+                        </contentRight>
+                    </Bar>
+                </footer>
+
+            </Page>
+        </pages>
+    </App>
+            
+</mvc:View>

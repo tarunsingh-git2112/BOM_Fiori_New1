@@ -1,0 +1,212 @@
+<mvc:View controllerName="zmtrrelievingorderreq.controller.View1"
+  xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m">
+  <App id="app">
+    <pages>
+      <Page id="page" showHeader="true" title="Employee List" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+           <uxap:ObjectPageLayout id="IdObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+        <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{RotationModel>/Name}"  />
+             
+            </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}" class="sapMTextBold" />
+			 <Text text="{RotationModel>/Pernr}"  />	
+            </HBox>
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped" text="{RotationModel>/Name}" class="sapMTextBold" />		
+            </uxap:snappedContent>
+          
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation" text="{RotationModel>/CadreName}"  />
+                </HBox>
+        <HBox >
+         <Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"  text="{RotationModel>/BranchName}" />
+                </HBox>
+                <HBox >
+                   <Text text="{i18n>Zone}" />
+				    <Text id="idZone" text="{RotationModel>/ZoneName}"  />
+
+                </HBox>
+
+              </VBox>
+        </FlexBox>
+       
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+  
+
+     <uxap:ObjectPageSection title = "Request List" titleUppercase="false" showTitle="false">
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection  >
+    <uxap:blocks>
+    <ui:Table id="idJobTable" rows="{RotationModel>/Relieving/results}" selectionMode="None" visibleRowCountMode="Auto"  rowHeight="50" cellClick = "onPress">
+					
+                        	<ui:columns>
+								<ui:Column sortProperty="RotationModel>RequestId" width="5rem">
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>SrNo", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>SrNo"}'/>
+									</ui:customData>
+									<Text text="{i18n>Request Id}"/>
+									<ui:template>
+										<Text text="{RotationModel>RequestId}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="RotationModel>Pernr" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>Pernr", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Pernr"}'/>
+									</ui:customData>
+									<Text text="{i18n>Employee ID}"/>
+									<ui:template>
+										<Text text="{RotationModel>Pernr}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="RotationModel>Sname" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>Sname", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>Name"}'/>
+									</ui:customData>
+									<Text text="{i18n>Name}"/>
+									<ui:template>
+										<Text text="{RotationModel>Sname}"/>
+									</ui:template>
+								</ui:Column>
+
+                                <ui:Column  sortProperty="RotationModel>Zcadre" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>CadreDesignation", "maxLength": "","columnIndex":"0", "leadingProperty": "RotationModel>CadreDesignation"}'/>
+									</ui:customData>
+									<Text text="{i18n>Cadre}"/>
+									<ui:template>
+										<Text text="{RotationModel>CadreDesignation}({RotationModel>Zcadre})"/>
+									</ui:template>
+								</ui:Column> 
+                                   
+                                <ui:Column   sortProperty="RotationModel>Zbranch" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>Zbranch"}'/>
+									</ui:customData>
+									<Text text="Branch"/>
+									<ui:template>
+										<Text text="{RotationModel>BranchText}({RotationModel>Zbranch})"/>
+									</ui:template>
+								</ui:Column>  
+                                  <ui:Column   sortProperty="RotationModel>Zzone" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>Zzone"}'/>
+									</ui:customData>
+									<Text text="Zone"/>
+									<ui:template>
+										<Text text="{RotationModel>ZoneText}({RotationModel>Zzone})"/>
+									</ui:template>
+								</ui:Column>  
+                                 <ui:Column   sortProperty="RotationModel>CreateDate" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>CreateDate"}'/>
+									</ui:customData>
+									<Text text="Request Date"/>
+									<ui:template>
+										<Text text="{path:'RotationModel>CreateDate',formatter:'.formatter.dateFormat'}"/>
+									</ui:template>
+								</ui:Column>   
+                                   <ui:Column   sortProperty="RotationModel>RequestStatus" width="6rem" >
+									<ui:customData>
+										<core:CustomData key="p13nData" value='\{"columnKey": "RotationModel>RequestStatus"}'/>
+									</ui:customData>
+									<Text text="{i18n>Request Status}"/>
+									<ui:template>
+										<Text text="{path:'RotationModel>RequestStatus',formatter:'.formatter.fnApprovalstatus'}"/>
+									</ui:template>
+								</ui:Column>                                                      
+                                <ui:Column  width="3.2rem" >
+									<Text text=""/>
+									<ui:template>
+										<core:Icon src="sap-icon://open-command-field" color="blue"  />
+									</ui:template>
+								</ui:Column>
+
+                                	</ui:columns>
+						</ui:Table>
+     </uxap:blocks>
+    </uxap:ObjectPageSubSection>
+    </uxap:subSections>
+    </uxap:ObjectPageSection>
+      <uxap:ObjectPageSection id="ObjectPageSectionHistory" titleUppercase="false" title="History" >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionHistory" title="History" titleUppercase="false">
+                                    <uxap:blocks>
+                                         <Table mode="None" id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{HistoryModel>/results}"
+                                            selectionChange="onSelectionHistoryItemCancel">
+                                            <headerToolbar>
+                                                <OverflowToolbar>
+                                                    <content>
+                                                        <!-- <Title text="Pending List ({WelfareHeaderLocalMDL>/PendingListCount})" level="H2"/> -->
+                                                        <ToolbarSpacer/>
+                                                        <!-- <SearchField id="idlivesearch" width="30%" liveChange="onLiveSearchTable"></SearchField> -->
+                                                    </content>
+                                                </OverflowToolbar>
+                                            </headerToolbar>
+                                            <columns>
+                                                <Column  demandPopin="true">
+                                                    <Text text="Request ID" />
+                                                </Column>
+                                                <Column  demandPopin="true">
+                                                    <Text text="PF No" />
+                                                </Column>
+                                                <Column  demandPopin="true">
+                                                    <Text text="Request Date" />
+                                                </Column>                                   
+                                                <Column  demandPopin="true">
+                                                    <Text text="Approved Date" />
+                                                </Column>
+                                                <Column  demandPopin="true">
+                                                    <Text text="Type" />
+                                                </Column>
+                                                <Column  demandPopin="true">
+                                                    <Text text="Request Status" />
+                                                </Column>
+                                                
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem>
+                                                    <cells>
+                                                        <Text text="{HistoryModel>RequestId}"></Text>
+                                                        <Text text="{HistoryModel>Pernr}"></Text>
+                                                        <Text text="{path: 'HistoryModel>ProcessedDate', formatter: '.formatter.dateFormat'}"></Text>
+                                                        <Text text="{path: 'HistoryModel>ApprovalDate', formatter: '.formatter.dateFormat'}"></Text>
+                                                        <Text text="{HistoryModel>Type}"></Text>
+                                                        <Text text="{path: 'HistoryModel>ReqStatus', formatter: '.formatter.fnApprovalstatus'}"></Text>                                                        
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+    </uxap:sections>
+
+
+           </uxap:ObjectPageLayout>
+            </Page>
+    </pages>
+  </App>
+</mvc:View>

@@ -1,0 +1,126 @@
+<mvc:View controllerName="zmtrpunchdateappr.controller.Punchdateappr"
+     xmlns:mvc="sap.ui.core.mvc"  xmlns:uxap="sap.uxap" xmlns:core="sap.ui.core"
+    displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:ui="sap.ui.table"
+    xmlns="sap.m" >
+
+    <Page title="{i18n>PunchJoiningDateAppr}">
+         <uxap:ObjectPageLayout id="Id_ObjectPageLayout" upperCaseAnchorBar="false" showTitleInHeaderContent="true" navigate="onNavigate">
+     <uxap:headerTitle>
+         <uxap:ObjectPageDynamicHeaderTitle >
+            <uxap:expandedHeading>
+            <Title id="idEmpApptext" text ="{i18n>EmployeeNameDetails}{oApprModel>/Sname}"  />
+        </uxap:expandedHeading>
+          <uxap:expandedContent>
+				<HBox >
+             <Text text ="{i18n>EmployeeIddetails}{oApprModel>/Pernr}" class="sapMTextBold" />
+			 <Text text=""  />	
+            </HBox>
+			</uxap:expandedContent>
+            <uxap:snappedContent>
+           <Text text ="{i18n>EmployeeNameDetails}"  />
+			 <Text id="idEmpApptextsnapped" text="{oApprModel>/Sname}" class="sapMTextBold" />		
+            </uxap:snappedContent>
+          
+			</uxap:ObjectPageDynamicHeaderTitle>
+		</uxap:headerTitle>
+    
+            <uxap:headerContent> 
+         <HBox justifyContent="SpaceBetween">
+        <FlexBox justifyContent="SpaceBetween">
+        <VBox >
+        <HBox >
+        <Text text="{i18n>Designation}" />
+				<Text id="idDesignation" text="{oApprModel>/CadreDesignation}"  />
+                </HBox>
+        <HBox >
+         <Text text="{i18n>BankBranchCode}" />
+				<Text id="idBankBranchCode"  text="{oApprModel>/BranchText}" />
+                </HBox>
+                <HBox >
+                   <Text text="{i18n>Zone}" />
+				    <Text id="idZone" text="{oApprModel>/ZoneText}"  />
+
+                </HBox>
+
+              </VBox>
+        </FlexBox>
+       
+        </HBox>
+           </uxap:headerContent>
+             <uxap:sections>
+     <uxap:ObjectPageSection title = "" titleUppercase="false" showTitle="false">
+    <uxap:subSections>
+    <uxap:ObjectPageSubSection  >
+    <uxap:blocks>
+<VBox>
+	<!-- <MessageStrip
+				text="Information with default icon."
+				type="Information"
+				showIcon="true"
+                showCloseButton="true"
+                visible="{oLocalModel>/MessageStripVisible}"
+				class="sapUiMediumMarginBottom">
+			</MessageStrip> -->
+<f:SimpleForm  width="80rem"
+			editable="true"
+			layout="ResponsiveGridLayout"
+			labelSpanXL="3"
+			labelSpanL="3"
+			labelSpanM="3"
+			labelSpanS="12"
+			adjustLabelSpan="false"
+			emptySpanXL="4"
+			emptySpanL="4"
+			emptySpanM="4"
+			emptySpanS="0"
+			columnsXL="1"
+			columnsL="1"
+			columnsM="1"
+			singleContainerFullSize="false" >
+<f:content>
+<Label text="Actual Date of joining"></Label>
+<DatePicker id="idDatePicker" value="{path: 'oApprModel>/ActJoiningDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', UTC: true}}" displayFormat="dd/MM/yyyy" valueFormat="dd/MM/yyyy"  change="onDateChange"  ></DatePicker>
+<Label text="New Zone"></Label>
+<Input value="{oApprModel>/ZzoneAfRep}({oApprModel>/ZzoneAfRepText})"  editable="false"></Input>
+<Label text="New Branch"></Label>
+<Input value="{oApprModel>/ZbranchAfRep}({oApprModel>/ZbranchAfRepText})" editable="false"></Input>
+<Label text="New Department"></Label>
+<Input value="{oApprModel>/OrgehAfRep}({oApprModel>/OrgehAfRepText})"  editable="false"></Input>
+<Label text="New Position"></Label>
+<Input value="{oApprModel>/PlansAfRep}({oApprModel>/PlansAfRepText})" editable="false" ></Input>
+<!-- <Label text="Company Code"></Label>
+<Input value="{oApprModel>/Bukrs}" editable="false"></Input> -->
+<!-- <Label text="Personnel Area"></Label>
+<Input value="{oApprModel>/Werks}"  editable="false"></Input> -->
+<Label text="Department Code" required="true" ></Label>
+<MultiInput id="idSubarea" maxTokens="1" value="" valueHelpOnly="true" valueHelpRequest="onPressValueHelp"></MultiInput>
+<!-- <Label text="Employee Group"></Label>
+<Input value="{oApprModel>/Persg}" editable="false" ></Input> -->
+<!-- <Label text="Employee Subgroup" ></Label>
+<Input value="{oApprModel>/Persk}" editable="false" ></Input>
+<Label text="Payroll Area" ></Label>
+<Input value="{oApprModel>/Payroll}({oApprModel>/Abkrs})"  editable="false"></Input> -->
+    </f:content>
+
+</f:SimpleForm>    
+
+  </VBox>
+     </uxap:blocks>
+    
+    </uxap:ObjectPageSubSection>
+    
+    </uxap:subSections>
+    
+    </uxap:ObjectPageSection>
+    </uxap:sections>
+       </uxap:ObjectPageLayout>
+ <footer>
+                    <Bar  design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                      <Button visible="true" id="id_BtnSubmit" type="Accept" text="{i18n>Approve}" press="onPressApprove" class="sapUiSizeCompact"/>                     
+                     </contentRight>
+                    </Bar>
+                </footer> 
+    </Page>
+</mvc:View>

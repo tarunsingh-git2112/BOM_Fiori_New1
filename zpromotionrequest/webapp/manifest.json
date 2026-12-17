@@ -1,0 +1,223 @@
+{
+    "_version": "1.17.0",
+    "sap.app": {
+        "id": "zpromotionrequest",
+        "type": "application",
+        "i18n": "i18n/i18n.properties",
+        "applicationVersion": {
+            "version": "0.0.1"
+        },
+        "title": "{{appTitle}}",
+        "description": "{{appDescription}}",
+        "resources": "resources.json",
+        "sourceTemplate": {
+            "id": "@sap-ux/fiori-freestyle-writer:basic",
+            "version": "0.11.15",
+            "toolsId": "32b79518-374b-40ee-8c7e-e90287e7f3d2"
+        },
+        "dataSources": {
+            "mainService": {
+                "uri": "/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_SRV/",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "PromotionReqOData": {
+                "uri": "/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_SRV",
+                "type": "OData",
+                "settings": {
+                    "annotations": [],
+                    "localUri": "localService/metadata.xml",
+                    "odataVersion": "2.0"
+                }
+            },
+            "ValueHelpData": {
+                "uri": "/sap/opu/odata/sap/ZCDS_C_HR_PERNR_F4_CDS",
+                "type": "OData",
+                "settings": {
+                    "odataVersion": "2.0",
+                    "localUri": "localService/metadata.xml"
+                }
+            }
+        }
+    },
+    "sap.ui": {
+        "technology": "UI5",
+        "icons": {
+            "icon": "",
+            "favIcon": "",
+            "phone": "",
+            "phone@2": "",
+            "tablet": "",
+            "tablet@2": ""
+        },
+        "deviceTypes": {
+            "desktop": true,
+            "tablet": true,
+            "phone": true
+        }
+    },
+    "sap.ui5": {
+        "flexEnabled": false,
+        "dependencies": {
+            "minUI5Version": "1.97.2",
+            "libs": {
+                "sap.ui.core": {},
+                "sap.m": {},
+                "sap.ui.layout": {},
+                "sap.f": {}
+            }
+        },
+        "contentDensities": {
+            "compact": true,
+            "cozy": true
+        },
+        "models": {
+            "i18n": {
+                "type": "sap.ui.model.resource.ResourceModel",
+                "settings": {
+                    "bundleName": "zpromotionrequest.i18n.i18n"
+                }
+            },
+            "": {
+                "dataSource": "mainService",
+                "preload": true,
+                "settings": {}
+            },
+            "oGlobalModel": {
+                "type": "sap.ui.model.json.JSONModel",
+                "settings": {},
+                "preload": false
+            },
+            "PromotionReqOData": {
+                "dataSource": "PromotionReqOData",
+                "preload": true
+            },
+            "ValueHelpData": {
+                "dataSource": "ValueHelpData",
+                "preload": true
+            }
+        },
+        "resources": {
+            "css": [
+                {
+                    "uri": "css/style.css"
+                }
+            ]
+        },
+        "routing": {
+            "config": {
+                "routerClass": "sap.f.routing.Router",
+                "viewType": "XML",
+                "async": true,
+                "viewPath": "zpromotionrequest.view",
+                "controlAggregation": "beginColumnPages",
+                "controlId": "layout",
+                "bypassed": {
+                    "target": "master"
+                }
+            },
+            "routes": [
+                {
+                    "name": "master",
+                    "pattern": "",
+                    "target": "master"
+                },
+                {
+                    "pattern": "exeLunch",
+                    "name": "exeLunch",
+                    "target": [
+                        "master",
+                        "exeLunch"
+                    ]
+                },
+                {
+                    "pattern": "salaryAdv",
+                    "name": "salaryAdv",
+                    "target": [
+                        "master",
+                        "salaryAdv"
+                    ]
+                },
+                {
+                    "pattern": "offPayroll",
+                    "name": "offPayroll",
+                    "target": [
+                        "master",
+                        "offPayroll"
+                    ]
+                },
+                {
+                    "pattern": "inconvAllow",
+                    "name": "inconvAllow",
+                    "target": [
+                        "master",
+                        "inconvAllow"
+                    ]
+                },
+                {
+                    "pattern": "overTime",
+                    "name": "overTime",
+                    "target": [
+                        "master",
+                        "overTime"
+                    ]
+                },
+                {
+                    "pattern": "details",
+                    "name": "details",
+                    "target": [
+                        "master",
+                        "details"
+                    ]
+                }
+            ],
+            "targets": {
+                "master": {
+                    "viewLevel": 0,
+                    "viewId": "master",
+                    "viewName": "Master"
+                },
+                "exeLunch": {
+                    "viewName": "InterScale",
+                    "viewId": "exeLunch",
+                    "controlAggregation": "midColumnPages"
+                },
+                "salaryAdv": {
+                    "viewName": "ScoreCard",
+                    "viewId": "salaryAdv",
+                    "controlAggregation": "midColumnPages"
+                },
+                "offPayroll": {
+                    "viewName": "AdmitCard",
+                    "viewId": "offPayroll",
+                    "controlAggregation": "midColumnPages"
+                },
+                "inconvAllow": {
+                    "viewName": "Grievance",
+                    "viewId": "inconvAllow",
+                    "controlAggregation": "midColumnPages"
+                },
+                "overTime": {
+                    "viewName": "PromotionAccep",
+                    "viewId": "overTime",
+                    "controlAggregation": "midColumnPages"
+                },
+                "details": {
+                    "name": "Details",
+                    "viewId": "details",
+                    "controlAggregation": "midColumnPages"
+                }
+            }
+        },
+        "rootView": {
+            "viewName": "zpromotionrequest.view.View1",
+            "type": "XML",
+            "async": true,
+            "id": "app"
+        }
+    }
+}

@@ -1,0 +1,6 @@
+/* Enter your custom styles here */
+
+:not(.sapMBtnDisabled) .sapMBtnBack>.sapMBtnIcon, :not(.sapMBtnDisabled) .sapMBtnTransparent>.sapMBtnIcon, :not(.sapMBtnDisabled) .sapMBtnGhost>.sapMBtnIcon {
+    color: #0854a0;
+    visibility: hidden;
+}

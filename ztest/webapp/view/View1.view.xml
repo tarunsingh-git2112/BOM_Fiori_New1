@@ -1,0 +1,19 @@
+<mvc:View controllerName="ztest.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    
+<!-- <Page title="Hello UI5">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Text
+                    id="txtHello"
+                    text="Hello World!" />
+
+                <Button
+                    text="Click Me"
+                    press="onButtonPress" />
+            </VBox>
+        </content>
+    </Page> -->
+
+</mvc:View>

@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZPR_GW_PROMOTIONS_ADMIN_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="PersonalDetails" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="EmployeeName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Employee Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MobNumber" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="System ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="OfcEmailId" Type="Edm.String" MaxLength="241" sap:unicode="false" sap:label="Long ID/Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PresentBranch" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PresentBranchName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Branch Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Designation" Type="Edm.String" MaxLength="60" sap:unicode="false" sap:label="Description" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Education" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Slart"/>
+                </Key>
+                <Property Name="Slart" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Educ. est." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Stext" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Educ. est. text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Cadre" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Persk"/>
+                </Key>
+                <Property Name="Persk" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="EE subgroup" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ptext" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Name of EE SG" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PanelInfo" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromStartDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelType" Type="Edm.String" MaxLength="10" sap:unicode="false" sap:label="Panel Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelCode" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Panel Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelName" Type="Edm.String" MaxLength="25" sap:unicode="false" sap:label="Panel Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelDesignation" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Panel Designation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelMobile" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Panel Mobile Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelEmail" Type="Edm.String" MaxLength="241" sap:unicode="false" sap:label="Panelist Email ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PanelBranch" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Panel Branch" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Organisation" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Organisation" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Message" Type="Edm.String" MaxLength="220" sap:unicode="false" sap:label="Message Text" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="SubStaffToClerk" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ScaleFrom"/>
+                    <PropertyRef Name="ScaleTo"/>
+                </Key>
+                <Property Name="ScaleFrom" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale From" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleTo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale To" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromStartDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromCutofDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Promotion Cutt Off D" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromChannel" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Promotion Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinActivServic" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Active Servi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WrtExamReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Written Exam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="InterviewReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Interview Required" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Residuelservice" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Residuel Service" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinEducation" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Minimum Education" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vacancy" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Vacancies for Proces" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExServiceman" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Ex-Serviceman Factor" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ClerkToOfficer" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ScaleFrom"/>
+                    <PropertyRef Name="ScaleTo"/>
+                    <PropertyRef Name="PromChannel"/>
+                </Key>
+                <Property Name="Education1" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Education" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromStartDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Education2" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Education" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinActivServic1" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Active Servi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromCutofDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Promotion Cutt Off D" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinActivServic2" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Active Servi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleFrom" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale From" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleTo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale To" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromChannel" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Promotion Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ExServiceman" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Ex-Serviceman Factor" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Education" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Education" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WrtExamReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Written Exam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PiReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="PI Required" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinActivServic" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Active Servi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Residuelservice" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Residuel Service" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vacancy" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Vacancies for Proces" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="InterOfficer" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ScaleFrom"/>
+                    <PropertyRef Name="ScaleTo"/>
+                    <PropertyRef Name="PromChannel"/>
+                </Key>
+                <Property Name="PromStartDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromEndDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromCutofDate" Type="Edm.DateTime" Precision="0" sap:unicode="false" sap:label="Promotion Cutt Off D" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleFrom" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale From" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleTo" Type="Edm.String" Nullable="false" MaxLength="15" sap:unicode="false" sap:label="Scale To" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromChannel" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="Promotion Channel" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinActivServic" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Active Servi" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Rural" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Rural" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Semiurban" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="SemiUrban" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Residuelservice" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Residuel Service" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MinLengthServ" Type="Edm.Decimal" Precision="5" Scale="2" sap:unicode="false" sap:label="Minimum Length of Se" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AprNyrsValidat" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="Number of Yrs for AP" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AprLastCutoff" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="APR Last yr CuttOff" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="AprLastAverage" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="APR last years Avera" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="WrtExamReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Written Exam" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GdReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="GD Required" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PiReq" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="PI Required" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vacancy" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Vacancies for Proces" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="PanelHeader" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="PanelCode"/>
+                </Key>
+                <Property Name="PanelCode" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Panel Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Action" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="PanelHeaderToInfo" Relationship="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelHeaderToPanelInfoAssoc" FromRole="FromRole_PanelHeaderToPanelInfoAssoc" ToRole="ToRole_PanelHeaderToPanelInfoAssoc"/>
+            </EntityType>
+            <EntityType Name="PromotionProcess" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="PromStartDate"/>
+                    <PropertyRef Name="PromEndDate"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:label="Personnel No." sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromStartDate" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="Start Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromEndDate" Type="Edm.DateTime" Nullable="false" Precision="0" sap:unicode="false" sap:label="End Date" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PromProcessName" Type="Edm.String" MaxLength="100" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleFrom" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Scale From" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ScaleTo" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Scale To" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Attachment" m:HasStream="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Pernr"/>
+                    <PropertyRef Name="GrievId"/>
+                    <PropertyRef Name="DocumentNumber"/>
+                    <PropertyRef Name="ApplicationNum"/>
+                </Key>
+                <Property Name="Pernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="GrievId" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="DocumentNumber" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApplicationNum" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Content" Type="Edm.String" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MimeType" Type="Edm.String" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ValueHelp" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Key"/>
+                </Key>
+                <Property Name="Key" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false"/>
+                <Property Name="Value" Type="Edm.String" MaxLength="400" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Identifier" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="PanelHeaderToPanelInfoAssoc" sap:content-version="1">
+                <End Type="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelHeader" Multiplicity="0..1" Role="FromRole_PanelHeaderToPanelInfoAssoc"/>
+                <End Type="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelInfo" Multiplicity="*" Role="ToRole_PanelHeaderToPanelInfoAssoc"/>
+            </Association>
+            <EntityContainer Name="ZPR_GW_PROMOTIONS_ADMIN_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="PersonalDetailsSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.PersonalDetails" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="EducationSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.Education" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="CadreSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.Cadre" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PanelInfoSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelInfo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="SubStaffToClerkSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.SubStaffToClerk" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ClerkToOfficerSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.ClerkToOfficer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="InterOfficerSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.InterOfficer" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PanelHeaderSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelHeader" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="PromotionProcessSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.PromotionProcess" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="AttachmentSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.Attachment" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ValueHelpSet" EntityType="ZPR_GW_PROMOTIONS_ADMIN_SRV.ValueHelp" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="PanelHeaderToPanelInfoAssocSet" Association="ZPR_GW_PROMOTIONS_ADMIN_SRV.PanelHeaderToPanelInfoAssoc" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="PanelHeaderSet" Role="FromRole_PanelHeaderToPanelInfoAssoc"/>
+                    <End EntitySet="PanelInfoSet" Role="ToRole_PanelHeaderToPanelInfoAssoc"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://sapbomdev:8000/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_ADMIN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://sapbomdev:8000/sap/opu/odata/sap/ZPR_GW_PROMOTIONS_ADMIN_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

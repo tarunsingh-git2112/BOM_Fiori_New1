@@ -1,0 +1,12 @@
+.disabledInput input.sapMInputBaseInner {
+    pointer-events: none;
+}
+.sapMIBar.sapMTB .sapMBarChild {
+    margin: 0 0.25rem;
+    /* color: indianred; */
+}
+
+.sapFDynamicPageHeader.sapFDynamicPageHeaderWithContent {
+    padding: 0rem 3rem;
+    
+}

@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog id="F4DialogID" contentWidth="30rem" >
+
+<SearchField id="idF4EmpSearchBar" class="sapUiResponsiveMargin" width="20rem" liveChange="onLiveSearchTable" ></SearchField>
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="id_EmpTable" items="{GlobalF4HelpEModel>/}">
+        	<ColumnListItem id="zoneItem" press="onPressConfirmF4Emp" type="Active"> 
+		<cells>
+				<Text text="{GlobalF4HelpEModel>PCODE}"/>
+				<Text text="{GlobalF4HelpEModel>PTEXT}"/>
+                <Text text="{GlobalF4HelpEModel>BTEXT}"/>
+				<Text text="{GlobalF4HelpEModel>ZTEXT}"/>
+				<Text text="{GlobalF4HelpEModel>CTEXT}"/>
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="6rem">
+				<header>
+					<Text text="PF Number"/>
+				</header>
+			</Column>
+			<Column width="6rem">
+				<header>
+					<Text text="Name"/>
+				</header>
+			</Column>
+            <Column width="6rem">
+				<header>
+					<Text text="Branch"/>
+				</header>
+			</Column><Column width="6rem">
+				<header>
+					<Text text="Zone"/>
+				</header>
+			</Column><Column width="5rem">
+				<header>
+					<Text text="Cadre"/>
+				</header>
+			</Column>
+            
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnEmpF4Cancel"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>

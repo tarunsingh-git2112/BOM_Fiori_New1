@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zmtrpunchdateappr
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: sapbomdev
+          url: http://sapbomdev:8000
+          client: '100'
+        app:
+          name: ZMTRPUNCHD
+          description: Punch Joining Date
+          package: ZBOM_FIORI
+          transport: S4DK927850
+        exclude:
+          - /test/
+          - /localService/
+#############S4DK926768 previous TR
+#############S4DK927850 changes made on preview tab for changing "value" in the url changes done by Pavani

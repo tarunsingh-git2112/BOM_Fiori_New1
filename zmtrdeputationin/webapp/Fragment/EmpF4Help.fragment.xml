@@ -1,0 +1,30 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">	
+<Dialog id="F4DialogID" contentWidth="30rem" >
+
+<SearchField id="idF4Search" class="sapUiResponsiveMargin" width="20rem"  liveChange="onZoneSearch"></SearchField>
+
+	<Table noDataText="{i18n>No Data}" growing="true" growingThreshold="20" growingScrollToLoad="true" 
+	 id="id_ZoneTable" items="{GlobalF4HelpModel>/}">
+        	<ColumnListItem id="zoneItem" press="onPressConfirmF4" type="Active"> 
+		<cells>
+				<Text text="{GlobalF4HelpModel>CODE}"/>
+				<Text text="{GlobalF4HelpModel>TEXT}"/>
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="10rem">
+				<header>
+					<Text text="{path:'oLocalModel>/okey',formatter:'.formatter.eCode'}"/>
+				</header>
+			</Column>
+			<Column width="30rem">
+				<header>
+					<Text text="{path:'oLocalModel>/okey',formatter:'.formatter.eDescription'}"/>
+				</header>
+			</Column>
+            
+		</columns>
+	</Table>
+	<endButton ><Button text="Cancel" type="Emphasized" press="fnOnF4Cancel"></Button></endButton>
+    </Dialog>
+</core:FragmentDefinition>
