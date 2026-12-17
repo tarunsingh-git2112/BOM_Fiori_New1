@@ -1,0 +1,8 @@
+.disabledInput input.sapMInputBaseInner {
+    pointer-events: none;
+}
+
+.ClassFontChange {
+    font-weight: bold !important;
+    color: #000000 !important;
+}

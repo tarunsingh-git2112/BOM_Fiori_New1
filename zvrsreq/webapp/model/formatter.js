@@ -1,0 +1,1 @@
+sap.ui.define(["sap/ui/core/format/DateFormat"],function(e){"use strict";var r={typeFontChange:function(e){if(e!==""){this.addStyleClass("ClassFontChange")}else{return e}return e},trimPernr:function(e){if(e!==""){var r=e.substring(3,8);return r}else{return e}},appType:function(e){if(e=="RES"){return"Resignation"}else if(e=="VRS"){return"VRS"}else{e}}};return r},true);
