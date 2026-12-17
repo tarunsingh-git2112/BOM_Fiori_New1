@@ -1,0 +1,229 @@
+<mvc:View
+    controllerName="zvrsrequest.controller.DisplayVRS"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="false" navButtonPress="onPressNavBack" title="VRS/Resignation Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {ResignLocalMDL>/Ename}" />
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {ResignLocalMDL>/Ename}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {ResignLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {ResignLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {ResignLocalMDL>/CadreAbbreviation} ({ResignLocalMDL>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone: {ResignLocalMDL>/ZzoneText} ({ResignLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="Start">
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {ResignLocalMDL>/ZbranchText} ({ResignLocalMDL>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSectionCreateRequest" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionCreateRequest" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Application Type" />
+                                                    <Input editable="false" value="{ResignLocalMDL>/Appty}" />
+                                                    <Label text="Total Service Duration"/>
+                                                    <Input id="idTotSer" editable="false" value="{ResignLocalMDL>/TotalService}"/>
+                                                    <Label text="Total InActive Service"/>
+                                                    <Input id="idTotInAct" editable="false" value="{ResignLocalMDL>/InActiveService}"/>
+                                                    <Label text="Total Active Service"/>
+                                                    <Input id="idTotActDate" editable="false" value="{ResignLocalMDL>/ActiveService}" />
+                                                    <Label text="Bond Period" />
+                                                    <DatePicker id="idBondDate" editable="false" value="{path: 'ResignLocalMDL>/BondBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="SpaceBetween"/>
+                                                    <FlexBox> 
+                                                    <Label text="To " class="SpaceBetween sapUiTinyMarginEnd"/>
+                                                    <DatePicker id="idToDate" editable="false" value="{path: 'ResignLocalMDL>/BondEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBegin sapUiTinyMarginEnd"/>
+                                                    </FlexBox>
+                                                    <Label text="Date of Resignation / VRS Application" />
+                                                    <DatePicker id="idResignDate" editable="false" value="{path: 'ResignLocalMDL>/Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Label text="Disciplinary Action Status" />
+                                                    <Input editable="false" value="{ResignLocalMDL>/Diast}" />
+                                                    <Label text="Disciplinary Action Details"  />
+                                                    <TextArea
+                                                        id="idDisciplinaryText"
+                                                        placeholder="Enter Text"
+                                                        growing="true"
+                                                        growingMaxLines="5"
+                                                        value="{ResignLocalMDL>/Diade}"
+                                                        width="100%"
+                                                        rows="3"
+                                                        visible="true"
+                                                        valueState="{ResignLocalMDL>/DisciplinaryTextVs}"
+                                                        maxLength="500"
+                                                        editable="false"
+                                                    />
+                                                    <Label text="Reason for VRS / Resignation"/>
+                                                    <TextArea id="idResignReason" editable="false" placeholder="Enter Text" growing="true" growingMaxLines="5"  value="{ResignLocalMDL>/Regrs}" width="100%" rows="3" valueState="{ResignLocalMDL>/ResignReasonVs}" maxLength="500" />
+                                                    <Label text="Tentative Date of Relieving" />
+                                                    <DatePicker id="idTentativeRelievingDate" editable="false" value="{path: 'ResignLocalMDL>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Label text="Request for Early Relieving"  />
+                                                    <Input editable="false" value="{ResignLocalMDL>/Erlrq}" />
+                                                    <Label text="Requested Relieving Date" />
+                                                    <DatePicker
+                                                        id="idRequestedRelievingDate"
+                                                        value="{path: 'ResignLocalMDL>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        visible="true"
+                                                        editable="false"
+                                                        minDate="{ResignLocalMDL>/Appdt}"
+                                                        maxDate="{ResignLocalMDL>/Trldt}"
+                                                        class="disabledInput"
+                                                        valueState="{ResignLocalMDL>/RequestedRelievingDateVs}"
+                                                    />
+                                                    <Label text="Comments" />
+                                                    <TextArea id="idComments" placeholder="Enter Text" growing="true" growingMaxLines="5" editable="false" value="{ResignLocalMDL>/Rqcmt}" width="100%" rows="3" maxLength="500" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                            <CheckBox text="I hereby declare that I have no Finanical liability towards the bank.Neither I am in possession of any banks asset." id="idCheckBoxDeclar" visible="true" valueState="Information" selected="{=${ResignLocalMDL>/Liability} === 'X' ? true : false }" class="sapUiSmallMarginTop" wrapping="true" editable="false"/>
+
+                                             <Table id="idLoansTable_Application" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders,HeaderToolbar" items="{LoansModelApplication>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar>
+                                                        <content>
+                                                            <Title text="Loans" level="H2" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column width="12rem">
+                                                        <Text text="Loans/Advance" />
+                                                    </Column>
+                                                    <Column width="10rem">
+                                                        <Text text="Account No" />
+                                                    </Column>
+                                                    <Column width="9rem">
+                                                        <Text text="Schematic/Public" />
+                                                    </Column>
+                                                    <Column width="13rem">
+                                                        <Text text="Loan Branch" />
+                                                    </Column>
+                                                    <Column width="11rem">
+                                                        <Text text="O/S Amount" />
+                                                    </Column>
+                                                    <Column width="13rem">
+                                                        <Text text="Comments" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem id="ColumnListItem1">
+                                                        <cells>
+                                                            <Text text="{LoansModelApplication>Lgtxt}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Bankn}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Lonty}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Lbtxt}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Osamt}" wrapping="true" />
+                                                            <Text text="{LoansModelApplication>Locmt}" wrapping="true" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+                                            <UploadCollection
+                                                id="UploadCollection_Application"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="true"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="false"
+                                                class="sapUiSizeCompact sapUiSmallMarginTop"
+                                                uploadButtonInvisible="true"
+                                                items="{AttachModelRequestor>/}"
+                                            >                                          
+                                            <items>
+                                                <UploadCollectionItem 
+                                                    documentId="UploadCollection" 
+                                                    
+                                                    fileName="{AttachModelRequestor>FileName}" 
+                                                    enableEdit="false" 
+                                                    enableDelete="false"
+                                                    visibleDelete="false" 
+                                                    visibleEdit="false" 
+                                                    selected="false">
+                                                </UploadCollectionItem>
+                                            </items>
+                                            </UploadCollection>
+
+                                            <CheckBox text="{i18n>DeclareText1}" valueState="Information" selected="true" class="sapUiSmallMarginTop" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText2}" valueState="Information" selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText3}" valueState="Information" selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText4}" valueState="Information" selected="true" wrapping="true" editable="false" />
+                                            <CheckBox text="{i18n>DeclareText5}" valueState="Information" selected="true" wrapping="true" editable="false"/>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>                               
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

@@ -1,0 +1,335 @@
+<mvc:View
+    controllerName="zvrsrequest.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:layout="sap.ui.layout"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:t="sap.ui.table"
+    xmlns:footerbar="sap.ushell.ui.footerbar"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" showNavButton="false" navButtonPress="onPressNavBack" title="VRS/Resignation Request Details" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true" preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <FlexBox id="FlexBoxSwitchUser">
+                                    <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                    <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                                </FlexBox>
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBoxName" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title id="TitleName" text="Name: {ResignLocalMDL>/Ename}" />
+                                    <!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+                                    <!--</FlexBox>-->
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBoxName1" wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox id="FlexBoxName11" wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title id="TitleName1" text="Name: {ResignLocalMDL>/Ename}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF" text="PF Number: {ResignLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF1" text="PF Number: {ResignLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions>
+
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnEditVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+                                    icon="sap-icon://edit" press="onPressEdit"/> -->
+                                <!-- <Button visible="{DependentHeaderLocalMDL>/BtnAddVisible}" id="idBtnAdd" type="Emphasized" text="Add"
+                                    icon="sap-icon://add" press="onPressAdd"/> -->
+                            </uxap:actions>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <!-- <layout:VerticalLayout> -->
+
+                        <FlexBox id="FlexBox1" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" text="Cadre: {ResignLocalMDL>/CadreAbbreviation} ({ResignLocalMDL>/Zcadre})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                            <ObjectStatus id="ObjectStatus2" text="Zone: {ResignLocalMDL>/ZzoneText} ({ResignLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+                        <FlexBox id="FlexBox2" justifyContent="Start">
+                            <!-- <ObjectStatus id="ObjectStatus3" text="Account No: {ResignLocalMDL>/AccountNo}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/> -->
+                            <ObjectStatus id="ObjectStatus4" text="Branch: {ResignLocalMDL>/ZbranchText} ({ResignLocalMDL>/Zbranch})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" />
+                        </FlexBox>
+
+
+                        <!-- <FlexBox justifyContent="Start">
+                                <ObjectStatus text="Position: {ResignLocalMDL>/ZpositionTxt}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+                            </FlexBox> -->
+                        <!-- </layout:VerticalLayout> -->
+
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSectionCreateRequest" titleUppercase="false" title="Create Request">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSectionCreateRequest" title="Create Request" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <f:SimpleForm
+                                                id="form"
+                                                editable="true"
+                                                layout="ResponsiveGridLayout"
+                                                labelSpanXL="4"
+                                                labelSpanL="4"
+                                                labelSpanM="12"
+                                                labelSpanS="12"
+                                                adjustLabelSpan="false"
+                                                emptySpanXL="4"
+                                                emptySpanL="4"
+                                                emptySpanM="4"
+                                                emptySpanS="0"
+                                                columnsXL="1"
+                                                columnsL="1"
+                                                columnsM="1"
+                                                singleContainerFullSize="false"
+                                            >
+                                                <f:content>
+                                                    <Label text="Application Type" required="true" visible="true"/>
+                                                    <Select id="idAppType" forceSelection="false" items="{path: 'oInItSetModel>/AppTypeList', length:10000}" showSecondaryValues="true" selectedKey="{ResignLocalMDL>/Appty}" valueState="{ResignLocalMDL>/AppTypeVs}" change="onActionAppType">
+                                                        <items>
+                                                            <core:ListItem key="{oInItSetModel>Key}" text="{oInItSetModel>Value}" />
+                                                        </items>
+                                                    </Select>
+                                                    <Label text="Total Service Duration"/>
+                                                    <Input id="idTotSer" editable="false" value="{ResignLocalMDL>/TotalService}"/>
+                                                    <Label text="Total InActive Service"/>
+                                                    <Input id="idTotInAct" editable="false" value="{ResignLocalMDL>/InActiveService}"/>
+                                                    <Label text="Total Active Service"/>
+                                                    <Input id="idTotActDate" editable="false" value="{ResignLocalMDL>/ActiveService}" />
+                                                    <Label text="Bond Period" />
+                                                    <DatePicker id="idBondDate" editable="false" value="{path: 'ResignLocalMDL>/BondBegda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="SpaceBetween"/>
+                                                    <FlexBox> 
+                                                    <Label text="To " class="SpaceBetween sapUiTinyMarginEnd"/>
+                                                    <DatePicker id="idToDate" editable="false" value="{path: 'ResignLocalMDL>/BondEndda', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" class="sapUiNoMarginBegin sapUiTinyMarginEnd"/>
+                                                    </FlexBox>
+                                                    <Label text="Date of Resignation / VRS Application" />
+                                                    <!-- <DatePicker id="idResignDate" editable="false" value="{path: 'ResignLocalMDL>/Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" /> -->
+                                                    <DatePicker id="idResignDate" editable="true" value="{path: 'ResignLocalMDL>/Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" change="onChangeDate"/>
+                                                    <Label text="Disciplinary Action Status" required="true"/>
+                                                    <Select id="idDisciplinaryAction" selectedKey="{ResignLocalMDL>/Diast}" change="onDisciplinaryAction">
+                                                        <core:Item key="NA" text="NA" />
+                                                        <core:Item key="Contemplated" text="Contemplated" />
+                                                        <core:Item key="Initiated" text="Initiated" />
+                                                        <core:Item key="Pending" text="Pending" />
+                                                    </Select>
+                                                    <Label text="Disciplinary Action Details" required="true" />
+                                                    <TextArea
+                                                        id="idDisciplinaryText"
+                                                        placeholder="Enter Text"
+                                                        growing="true"
+                                                        growingMaxLines="5"
+                                                        change="onActionDisciplinaryText"
+                                                        value="{ResignLocalMDL>/Diade}"
+                                                        width="100%"
+                                                        rows="3"
+                                                        visible="false"
+                                                        valueState="{ResignLocalMDL>/DisciplinaryTextVs}"
+                                                        maxLength="500"
+                                                    />
+                                                    <Label text="Reason for VRS / Resignation" required="true" />
+                                                    <TextArea id="idResignReason" placeholder="Enter Text" growing="true" growingMaxLines="5" change="onActionResignReason" value="{ResignLocalMDL>/Regrs}" width="100%" rows="3" valueState="{ResignLocalMDL>/ResignReasonVs}" maxLength="500" />
+                                                    <Label text="Tentative Date of Relieving" />
+                                                    <DatePicker id="idTentativeRelievingDate" editable="false" value="{path: 'ResignLocalMDL>/Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                    <Label text="Request for Early Relieving" required="true" />
+                                                    <Select id="idEarlyRelievingAction" forceSelection="false" selectedKey="{ResignLocalMDL>/Erlrq}" change="onEarlyRelievingAction">
+                                                        <core:Item key="Yes" text="Yes" />
+                                                        <core:Item key="No" text="No" />
+                                                    </Select>
+                                                    <Label text="Requested Relieving Date" required="true" />
+                                                    <DatePicker
+                                                        id="idRequestedRelievingDate"
+                                                        value="{path: 'ResignLocalMDL>/Erldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}"
+                                                        visible="false"
+                                                        minDate="{ResignLocalMDL>/Appdt}"
+                                                        maxDate="{ResignLocalMDL>/Trldt}"
+                                                        change="onActionRequestedRelievingDate"
+                                                        class="disabledInput"
+                                                        valueState="{ResignLocalMDL>/RequestedRelievingDateVs}"
+                                                    />
+                                                    <Label text="Comments" />
+                                                    <TextArea id="idComments" placeholder="Enter Text" growing="true" growingMaxLines="5" value="{ResignLocalMDL>/Rqcmt}" width="100%" rows="3" maxLength="500" />
+                                                </f:content>
+                                            </f:SimpleForm>
+
+                                        <CheckBox text="I hereby declare that I have no Finanical liability towards the bank.Neither I am in possession of any banks asset." id="idCheckBoxDeclar" valueState="Information" select="onChangeFlag" selected="{=${ResignLocalMDL>/Liability} === 'X' ? true : false }" class="sapUiSmallMarginTop" wrapping="true" />
+
+                                            <Table id="idTable" inset="false" class="sapUiSizeCompact" mode="SingleSelectLeft" items="{TabModel>/}" sticky="ColumnHeaders,HeaderToolbar">
+                                                <headerToolbar>
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <Title id="Title" text="" level="H4" />
+                                                            <ToolbarSpacer id="ToolbarSpacer" />
+                                                            <Button id="add" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Default" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                <layoutData>
+                                                                    <FlexItemData id="FlexItemData" growFactor="1" />
+                                                                </layoutData>
+                                                            </Button>
+                                                            <Button id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column width="12rem">
+                                                        <Text text="Loans/Advance" />
+                                                    </Column>
+                                                    <Column width="10rem">
+                                                        <Text text="Account No" />
+                                                    </Column>
+                                                    <Column width="9rem">
+                                                        <Text text="Schematic/Public" />
+                                                    </Column>
+                                                    <Column width="13rem">
+                                                        <Text text="Loan Branch" />
+                                                    </Column>
+                                                    <Column width="11rem">
+                                                        <Text text="O/S Amount" />
+                                                    </Column>
+                                                    <Column width="13rem">
+                                                        <Text text="Comments" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <ComboBox id="idLoans" items="{path: 'oInItSetModel>/LoansList', length:10000}" showSecondaryValues="true" selectedKey="{TabModel>Lgart}" selectionChange="onLoansListChange">
+                                                                <items>
+                                                                    <core:ListItem key="{oInItSetModel>Key}" text="{oInItSetModel>Value}" />
+                                                                </items>
+                                                            </ComboBox>
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAccountNo" value="{TabModel>Bankn}" change="_onChangeAccountNo">
+                                                                <rules>
+                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9]" />
+                                                                </rules>
+                                                            </MaskInput>
+                                                            <Select id="idSchematicPublic" selectedKey="{TabModel>Lonty}" change="onActionSchematicPublic" forceSelection="false" width="8rem">
+                                                                <core:Item key="Schematic" text="Schematic" />
+                                                                <core:Item key="Public" text="Public" />
+                                                            </Select>
+                                                            <MultiInput id="idLoanBranch" placeholder="Select Branch" showSuggestion="true" valueHelpRequest="onValueHelpLoanBranch" showValueHelp="true" value="{TabModel>Lbtxt}" valueHelpOnly="true" tooltip="{TabModel>Lbtxt} ({TabModel>Lonbr})" />
+                                                            <MaskInput mask="CCCCCCCCCCCCCCCCC" placeholderSymbol=" " id="idAmount" value="{TabModel>Osamt}" change="_onChangeAmount">
+                                                                <rules>
+                                                                    <MaskInputRule maskFormatSymbol="C" regex="[0-9.]" />
+                                                                </rules>
+                                                            </MaskInput>
+                                                            <TextArea id="idTabComments" placeholder="Enter Text" growing="true" growingMaxLines="2" value="{TabModel>Locmt}" width="100%" rows="1" maxLength="500" />
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+
+                                            <MessageStrip id="idMessageupload" text="Kindly refrain from uploading files other than .PDF, .JPG, .JPEG and .PNG" type="Warning" showIcon="true" showCloseButton="false" class="sapUiSmallMarginTop" />
+                                            <UploadCollection
+                                                id="UploadCollection"
+                                                maximumFilenameLength="50"
+                                                maximumFileSize="10"
+                                                multiple="false"
+                                                sameFilenameAllowed="true"
+                                                instantUpload="false"
+                                                fileType="pdf,jpg,jpeg,png"
+                                                noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                                change="onAttachmentPress"
+                                                fileDeleted="onFileDeleted"
+                                                filenameLengthExceed="onFilenameLengthExceed"
+                                                fileSizeExceed="onFileSizeExceed"
+                                                typeMissmatch="onTypeMissmatch"
+                                                uploadComplete="onUploadComplete"
+                                                beforeUploadStarts="onBeforeUploadStarts"
+                                                uploadEnabled="true"
+                                            />
+
+                                            <CheckBox text="{i18n>DeclareText1}" id="idCheckBoxDeclar1" valueState="Information" selected="false" class="sapUiSmallMarginTop" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText2}" id="idCheckBoxDeclar2" valueState="Information" selected="false" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText3}" id="idCheckBoxDeclar3" valueState="Information" selected="false" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText4}" id="idCheckBoxDeclar4" valueState="Information" selected="false" wrapping="true" />
+                                            <CheckBox text="{i18n>DeclareText5}" id="idCheckBoxDeclar5" valueState="Information" selected="false" wrapping="true" />
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection id="ObjectPageSection1" titleUppercase="false" title="Claim History">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection1" title="Claim History" titleUppercase="false">
+                                    <uxap:blocks>
+                                        <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" mode="SingleSelectLeft" items="{ResignHistoryModel>/}" selectionChange="onPressItem">
+                                            <columns>
+                                                <Column id="Column6" width="13rem">
+                                                    <Text id="Text1" text="Request ID" />
+                                                </Column>
+                                                <Column id="Column7" width="4rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text2" text="PF No" />
+                                                </Column>
+                                                <Column id="Column1" width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text" text="Approver Pernr" />
+                                                </Column>
+                                                <Column id="Column12" width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text7" text="Application Type" />
+                                                </Column>
+                                                <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Disciplinary Action Status" />
+                                                </Column>
+                                                <Column id="Column8" width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text id="Text3" text="Resignation Date" />
+                                                </Column>
+                                                <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Tentative Date of Relieving" />
+                                                </Column>
+                                                <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Status" />
+                                                </Column>
+                                                <Column width="6rem" minScreenWidth="Tablet" demandPopin="true">
+                                                    <Text text="Remarks" />
+                                                </Column>
+                                            </columns>
+                                            <items>
+                                                <ColumnListItem id="ColumnListItem1">
+                                                    <cells>
+                                                        <Link id="Reqid" text="{path: 'ResignHistoryModel>Reqid'}" press="onPressReqID"/>
+                                                        <Text id="PfNo" text="{path: 'ResignHistoryModel>Pernr', formatter: 'zvrsrequest.model.formatter.trimPernr'}" />
+                                                        <Text id="AppPfNo" text="{path: 'ResignHistoryModel>Apprc', formatter: 'zvrsrequest.model.formatter.trimPernr'}" />
+                                                        <Text text="{path: 'ResignHistoryModel>Appty', formatter: 'zvrsrequest.model.formatter.appType'}" />
+                                                        <Text text="{ResignHistoryModel>Diast}" />
+                                                        <Text text="{path: 'ResignHistoryModel>Appdt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                        <Text text="{path: 'ResignHistoryModel>Trldt', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" />
+                                                        <Text text="{ResignHistoryModel>Rqstx}" />
+                                                        <Text text="{ResignHistoryModel>Rqcmt}" wrapping="true" />
+                                                    </cells>
+                                                </ColumnListItem>
+                                            </items>
+                                        </Table>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+
+                <footer>
+                    <Bar id="bar" design="Auto">
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idBtnSubmit" type="Accept" text="Submit" press="onPressSubmit" enabled="{ResignLocalMDL>/SubmitEnable}" class="sapUiSizeCompact" />
+                            <Button id="idBtnCancel" type="Reject" text="Cancel" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button visible="false" id="idHistoryBtnCancel" type="Reject" text="Withdraw" press="onPressWithdraw" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
