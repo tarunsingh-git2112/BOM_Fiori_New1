@@ -1,0 +1,129 @@
+<mvc:View controllerName="zpersonalinfo.controller.Object" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:semantic="sap.f.semantic"
+	xmlns:t="sap.ui.table" xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap" xmlns:layout="sap.ui.layout"
+	xmlns:f="sap.ui.layout.form" xmlns:footerbar="sap.ushell.ui.footerbar">
+	<Page>
+		<uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false"
+			preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false">
+		
+			<uxap:headerTitle>
+				<uxap:ObjectPageDynamicHeaderTitle>
+					<uxap:expandedHeading>
+						<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+							<Title text="{InfoDetailLocalMDL>/PersonName}" wrapping="true"/>
+							<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+							</FlexBox>
+						</FlexBox>
+					</uxap:expandedHeading>
+					<uxap:snappedHeading>
+						<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+							<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+								<!--<j:Avatar src="./test-resources/sap/uxap/images/imageID_275314.png" displaySize="S"-->
+								<!--		  class="sapUiTinyMarginEnd"/>-->
+								<Title text="{InfoDetailLocalMDL>/PersonName}" wrapping="true"/>
+							</FlexBox>
+						</FlexBox>
+					</uxap:snappedHeading>
+					<uxap:expandedContent>
+						<Text text="{InfoDetailLocalMDL>/PersonNo}"/>
+					</uxap:expandedContent>
+					<uxap:snappedContent>
+						<Text text="{InfoDetailLocalMDL>/PersonNo}"/>
+					</uxap:snappedContent>
+					<uxap:actions>
+						<Button visible="{InfoDetailLocalMDL>/BtnVisible}" id="idBtnEdit" type="Emphasized" text="Edit"
+							icon="sap-icon://edit" press="onPressEdit"/>
+					</uxap:actions>
+				</uxap:ObjectPageDynamicHeaderTitle>
+			</uxap:headerTitle>
+			
+			<uxap:headerContent>
+				<FlexBox wrap="Wrap" fitContainer="true" alignItems="Stretch">
+					<!--<j:Avatar class="sapUiSmallMarginEnd sapUiSmallMarginTop"-->
+					<!--  src="./test-resources/sap/uxap/images/imageID_275314.png"-->
+					<!--  displaySize="L">-->
+					<!--</j:Avatar>-->
+					
+					<layout:VerticalLayout class="sapUiSmallMarginEnd sapUiSmallMarginTop">
+						<Button icon="sap-icon://phone" type="Transparent" tooltip="phone"/>
+						<Link text="{InfoDetailLocalMDL>/PhoneNo}"/>
+					</layout:VerticalLayout>
+					
+					<layout:VerticalLayout class="sapUiSmallMarginEnd sapUiSmallMarginTop">
+						<Text text="Organizational Unit: {InfoDetailLocalMDL>/OrgUnit}"/>
+						<VBox height="63px">
+							<Text text="Manager Name: {InfoDetailLocalMDL>/MgrName}"/>
+						</VBox>
+					</layout:VerticalLayout>
+				</FlexBox>
+			</uxap:headerContent>
+		
+			<uxap:sections>
+				<uxap:ObjectPageSection titleUppercase="false" title="my section">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="{i18n>Section1}">
+							<uxap:blocks>
+								<VBox class="sapUiSmallMargin">
+									<f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+										adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+										singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+										<f:content>
+											<core:Title text=""/>
+											<Label text="Marital Status" required="true"/>
+											<ComboBox id="idMaritalStatus" placeholder="{i18n>MaritalStatus}" enabled="true" selectedKey="{InfoDetailLocalMDL>/MaritalStatus}"
+												valueState="{InfoDetailLocalMDL>/MaritalStatusVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="Married" text="Married"/>
+												<core:Item key="UnMarried" text="UnMarried"/>
+											</ComboBox>
+											<Label text="Blood Group" required="true"/>
+											<ComboBox id="idBloodGroup" placeholder="{i18n>BloodGroup}" enabled="true" selectedKey="{InfoDetailLocalMDL>/BloodGroup}"
+												valueState="{InfoDetailLocalMDL>/BloodGroupVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="A+" text="A+"/>
+												<core:Item key="A-" text="A-"/>
+												<core:Item key="B+" text="B+"/>
+												<core:Item key="B-" text="B-"/>
+												<core:Item key="AB+" text="AB+"/>
+												<core:Item key="AB-" text="AB-"/>
+												<core:Item key="O+" text="O+"/>
+												<core:Item key="O-" text="O-"/>
+											</ComboBox>
+											<Label text="{i18n>AadharNo}" required="true"/>
+											<Input id="idAadharNo" value="{InfoDetailLocalMDL>/AadharNo}" editable="{InfoDetailLocalMDL>/DataEditable}" valueState="{InfoDetailLocalMDL>/AadharNoVs}"/>
+											<Label text="{i18n>PAN}" required="true" visible="{InfoDetailLocalMDL>/DataEditable}"/>
+											<Input id="idPAN" value="{InfoDetailLocalMDL>/PanNo}" editable="{InfoDetailLocalMDL>/DataEditable}" valueState="{InfoDetailLocalMDL>/PANVs}"/>
+											<Label text="Category" required="true"/>
+											<ComboBox id="idCategory" placeholder="{i18n>Category}" enabled="true" selectedKey="{InfoDetailLocalMDL>/JoinCaste}"
+												valueState="{InfoDetailLocalMDL>/CategoryVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="General" text="General"/>
+												<core:Item key="SC" text="SC"/>
+												<core:Item key="ST" text="ST"/>
+												<core:Item key="OBC" text="OBC"/>
+											</ComboBox>
+											<core:Title text=""/>
+											<Label text="{i18n>MobNumber}" required="true"/>
+											<Input id="idMobNumber" value="{InfoDetailLocalMDL>/PhoneNo}" editable="{InfoDetailLocalMDL>/DataEditable}" valueState="{InfoDetailLocalMDL>/MobNumberVs}"/>
+											<Label text="{i18n>Email}" required="true"/>
+											<Input id="idEmail" value="{InfoDetailLocalMDL>/Email}" editable="{InfoDetailLocalMDL>/DataEditable}" valueState="{InfoDetailLocalMDL>/EmailVs}"/>
+										</f:content>
+									</f:SimpleForm>
+								</VBox>
+							</uxap:blocks>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+			</uxap:sections>
+		</uxap:ObjectPageLayout>
+		<footer>
+			<OverflowToolbar>
+				<ToolbarSpacer/>
+				<!--<Button visible="{ToolingProjectLocalMDL>/WithDrawVisible}" id="idBtnWithDraw" type="Reject" text="WithDraw" press="onPressWithDraw"/>-->
+				<!--<Button visible="{ToolingProjectLocalMDL>/SaveVisible}" id="idBtnDraft" enabled="true" type="Emphasized" text="Save Draft"-->
+				<!--	icon="sap-icon://edit" press="onPressSave"/>-->
+				<Button visible="{ToolingProjectLocalMDL>/SaveVisible}" id="idBtnSubmit" type="Accept" text="Submit" icon="sap-icon://save"
+					press="onPressSave"/>
+			</OverflowToolbar>
+		</footer>
+	</Page>
+</mvc:View>

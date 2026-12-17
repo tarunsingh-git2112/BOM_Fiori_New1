@@ -1,0 +1,31 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <QuickView
+        id="quickView"
+        pages="{
+            path: '/pages',
+            templateShareable: true
+            }"
+        navigate=".onNavigate"
+        placement="Left"
+        >
+        <QuickViewPage
+            pageId="{pageId}"          
+            title="{title}"
+            description="{description}"
+            groups="{
+                path: 'groups',
+                templateShareable: true
+                
+            }">
+                <QuickViewGroup heading="{heading}" elements="{ path: 'elements', templateShareable: true }" >
+                    <QuickViewGroupElement
+                        label="{label}"
+                        value="{value}"
+                        type="{elementType}"
+                        url="{url}"
+                        
+                />
+                </QuickViewGroup>
+        </QuickViewPage>
+    </QuickView>
+</core:FragmentDefinition>

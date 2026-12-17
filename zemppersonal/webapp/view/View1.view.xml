@@ -1,0 +1,831 @@
+<mvc:View controllerName="zemppersonal.controller.View1" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:semantic="sap.f.semantic" xmlns:t="sap.ui.table" xmlns:u="sap.ui.unified" xmlns:core="sap.ui.core" xmlns:uxap="sap.uxap"
+	xmlns:layout="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:footerbar="sap.ushell.ui.footerbar" xmlns:j="sap.f">
+	<!--<Page>-->
+		<uxap:ObjectPageLayout id="ObjectPageLayout" showTitleInHeaderContent="true" alwaysShowContentHeader="false" useIconTabBar="true"
+			preserveHeaderStateOnScroll="false" headerContentPinnable="true" isChildPage="true" enableLazyLoading="false" navigate="onChangeSection">
+			<!--<uxap:headerTitle>-->
+			<!--	<uxap:ObjectPageDynamicHeaderTitle>-->
+			<!--		<uxap:expandedHeading>-->
+			<!--			<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">-->
+			<!--				<Title text="{InfoDetailLocalMDL>/PersonName}" wrapping="true"/>-->
+			<!--				<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+			<!--				</FlexBox>-->
+			<!--			</FlexBox>-->
+			<!--		</uxap:expandedHeading>-->
+			<!--		<uxap:snappedHeading>-->
+			<!--			<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">-->
+			<!--				<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+			<!--<j:Avatar src="./test-resources/sap/uxap/images/imageID_275314.png" displaySize="S"-->
+			<!--		  class="sapUiTinyMarginEnd"/>-->
+			<!--					<Title text="{InfoDetailLocalMDL>/PersonName}" wrapping="true"/>-->
+			<!--				</FlexBox>-->
+			<!--			</FlexBox>-->
+			<!--		</uxap:snappedHeading>-->
+			<!--		<uxap:expandedContent>-->
+			<!--			<Text text="{InfoDetailLocalMDL>/PersonNo}"/>-->
+			<!--		</uxap:expandedContent>-->
+			<!--		<uxap:snappedContent>-->
+			<!--			<Text text="{InfoDetailLocalMDL>/PersonNo}"/>-->
+			<!--		</uxap:snappedContent>-->
+			<!--		<uxap:actions>-->
+			<!--			<Button visible="{InfoDetailLocalMDL>/BtnEditable}" id="idBtnEdit" type="Emphasized" text="Edit"-->
+			<!--				icon="sap-icon://edit" press="onPressEdit"/>-->
+			<!--		</uxap:actions>-->
+			<!--	</uxap:ObjectPageDynamicHeaderTitle>-->
+			<!--</uxap:headerTitle>-->
+			<uxap:headerTitle>
+				<uxap:ObjectPageDynamicHeaderTitle>
+					<uxap:actions>
+						<Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' press="onPressSwitchUser"></Button>
+						<Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' press="onPressSelfUser"></Button>
+						<!-- <Text text="Others"/>
+                            <Switch id="idSwtchUserBtn" state="false" customTextOn=" " customTextOff=" " change="onChangeSwitchUser" /> -->
+					</uxap:actions>
+					<uxap:expandedHeading>
+						<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+							<!--<Title text="{i18n>PerNo}: {InfoDetailHeaderLocalMDL>/Pernr}" wrapping="true"/>-->
+							<Title text="{i18n>EmpName}: {InfoDetailHeaderLocalMDL>/Ename}" wrapping="true"/>
+							<!--<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">-->
+							<!--</FlexBox>-->
+						</FlexBox>
+					</uxap:expandedHeading>
+					<uxap:snappedHeading>
+						<FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+							<FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+								<!--<j:Avatar src="./test-resources/sap/uxap/images/imageID_275314.png" displaySize="S"-->
+								<!--		  class="sapUiTinyMarginEnd"/>-->
+								<!--<Title text="{i18n>PerNo}: {InfoDetailHeaderLocalMDL>/Pernr}" wrapping="true"/>-->
+								<Title text="{i18n>EmpName}: {InfoDetailHeaderLocalMDL>/Ename}" wrapping="true"/>
+							</FlexBox>
+						</FlexBox>
+					</uxap:snappedHeading>
+					<uxap:expandedContent>
+						<!--<Text text="{i18n>EmpName}: {InfoDetailHeaderLocalMDL>/Ename}"/>-->
+						<Text text="{i18n>PerNo}: {InfoDetailHeaderLocalMDL>/Pernr}"/>
+					</uxap:expandedContent>
+					<uxap:snappedContent>
+						<!--<Text text="{i18n>EmpName}: {InfoDetailHeaderLocalMDL>/Ename}"/>-->
+						<Text text="{i18n>PerNo}: {InfoDetailHeaderLocalMDL>/Pernr}"/>
+					</uxap:snappedContent>
+					<!--<uxap:actions>-->
+					<!--	<Button visible="{InfoDetailLocalMDL>/BtnEditable}" id="idBtnEdit" type="Emphasized" text="Edit" icon="sap-icon://edit" press="onPressEdit"/>-->
+					<!--</uxap:actions>-->
+				</uxap:ObjectPageDynamicHeaderTitle>
+			</uxap:headerTitle>
+			<!--<uxap:headerContent>-->
+			<!--	<FlexBox wrap="Wrap" fitContainer="true" alignItems="Stretch">-->
+			<!--<j:Avatar class="sapUiSmallMarginEnd sapUiSmallMarginTop"-->
+			<!--  src="./test-resources/sap/uxap/images/imageID_275314.png"-->
+			<!--  displaySize="L">-->
+			<!--</j:Avatar>-->
+			<!--		<layout:VerticalLayout class="sapUiSmallMarginEnd sapUiSmallMarginTop">-->
+			<!--			<Button icon="sap-icon://phone" type="Transparent" tooltip="phone"/>-->
+			<!--			<Link text="{InfoDetailLocalMDL>/PhoneNo}"/>-->
+			<!--		</layout:VerticalLayout>-->
+			<!--		<layout:VerticalLayout class="sapUiSmallMarginEnd sapUiSmallMarginTop">-->
+			<!--			<Text text="Organizational Unit: {InfoDetailLocalMDL>/OrgUnit}"/>-->
+			<!--			<VBox height="63px">-->
+			<!--				<Text text="Manager Name: {InfoDetailLocalMDL>/MgrName}"/>-->
+			<!--			</VBox>-->
+			<!--		</layout:VerticalLayout>-->
+			<!--	</FlexBox>-->
+			<!--</uxap:headerContent>-->
+			<uxap:headerContent>
+				<layout:VerticalLayout>
+					<ObjectStatus text="{i18n>Cadre}: {InfoDetailHeaderLocalMDL>/CadreDesignation} ({InfoDetailHeaderLocalMDL>/Zcadre})"
+						class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+					<!--<ObjectStatus text="{i18n>Plans}: {InfoDetailHeaderLocalMDL>/Plstx}" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>-->
+					<!--<ObjectStatus text="{i18n>Zone}: {InfoDetailHeaderLocalMDL>/ZzoneText} ({InfoDetailHeaderLocalMDL>/Zzone})" class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>-->
+					<ObjectStatus text="{i18n>Branch}: {InfoDetailHeaderLocalMDL>/ZbranchText} ({InfoDetailHeaderLocalMDL>/Zbranch})"
+						class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>
+				</layout:VerticalLayout>
+				<!--<ObjectHeader class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd">-->
+				<!--	<statuses>-->
+				<!--<ObjectStatus text="{i18n>Zone}: {InfoDetailHeaderLocalMDL>/Zzone} {InfoDetailHeaderLocalMDL>/ZzoneText}" state="Success" id="status0"-->
+				<!--	class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>-->
+				<!--<ObjectStatus text="{i18n>Branch}: {InfoDetailHeaderLocalMDL>/Zbranch} {InfoDetailHeaderLocalMDL>/ZbranchText}" state="Warning" id="status1"-->
+				<!--	class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd"/>-->
+				<!--	</statuses>-->
+				<!--</ObjectHeader>-->
+			</uxap:headerContent>
+			<uxap:sections>
+				<uxap:ObjectPageSection titleUppercase="false" title="Section 1">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="Personal Information">
+							<uxap:blocks>
+								<!--<Panel expandable="true" expanded="true" headerText="General Information" width="auto" class="sapUiResponsiveMargin">-->
+								<VBox class="sapUiSmallMargin">
+                                    <HBox justifyContent='End'>
+                                    <Button visible="{InfoDetailLocalMDL>/BtnEditable}" id="idBtnEdit" type="Transparent" text="Edit" icon="sap-icon://edit" press="onPressEdit"/>
+                                    <!--<Button visible="{InfoDetailLocalMDL>/BtnSubmit}" id="idBtnCancel" type="Reject" text="Cancel" icon="sap-icon://cancel" press="onPressCancel"/>-->
+                                    <Button id="idReqInfo" press="onProjectInfoSectionPress" text="" class="orangeFont sapUiSizeCompact" width="5%" icon="sap-icon://sys-help-2"/>
+                                    </HBox>
+									<f:SimpleForm editable="false" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+										adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+										singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+										<f:content>
+											<core:Title text=""/>
+											<Label text="Marital Status" required="false"/>
+											<ComboBox id="idMaritalStatus" placeholder="Marital Status" enabled="true" selectedKey="{InfoDetailLocalMDL>/MaritalStatus}"
+												valueState="{InfoDetailLocalMDL>/MaritalStatusVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text="Single"/>
+												<core:Item key="1" text="Married"/>
+												<core:Item key="2" text="Widowed"/>
+												<core:Item key="3" text="Divorced"/>
+												<core:Item key="5" text="Seperated"/>
+											</ComboBox>
+											<Label text="Blood Group" required="false"/>
+											<ComboBox id="idBloodGroup" placeholder="Blood Group" enabled="true" selectedKey="{InfoDetailLocalMDL>/BloodGroup}"
+												valueState="{InfoDetailLocalMDL>/BloodGroupVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="A+" text="A+"/>
+												<core:Item key="A-" text="A-"/>
+												<core:Item key="B+" text="B+"/>
+												<core:Item key="B-" text="B-"/>
+												<core:Item key="AB+" text="AB+"/>
+												<core:Item key="AB-" text="AB-"/>
+												<core:Item key="O+" text="O+"/>
+												<core:Item key="O-" text="O-"/>
+											</ComboBox>
+											<Label text="Religion" required="false"/>
+											<MultiInput showValueHelp="true" change="onReligionChange1" valueHelpOnly="true" valueHelpRequest="handleReligion" showSuggestion="true"
+												editable="{InfoDetailLocalMDL>/DataEditable}" value="{InfoDetailLocalMDL>/Ktext}" id="idReligion"
+												valueState="{InfoDetailLocalMDL>/ReligionVs}" visible="true"></MultiInput>
+											<Input showValueHelp="true" change="onReligionChangeP" valueHelpOnly="true" valueHelpRequest="handleReligionP" showSuggestion="true"
+												editable="{InfoDetailLocalMDL>/DataEditable}" value="{InfoDetailLocalMDL>/Ktext}" id="idReligionP"
+												valueState="{InfoDetailLocalMDL>/ReligionVs}" visible="true"/>
+											<Label text="Gender" required="false"/>
+											<ComboBox id="idGender" change="onGenderChange1" placeholder="Gender" enabled="true" selectedKey="{InfoDetailLocalMDL>/Gesch}"
+												valueState="{InfoDetailLocalMDL>/GeschVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<!--<core:Item key="2" text=""/>-->
+												<core:Item key="1" text="Male"/>
+												<core:Item key="2" text="Female"/>
+												<core:Item key="3" text="Transgender"/>
+											</ComboBox>
+											<Label text="Joining Category" required="false"/>
+											<ComboBox id="idJoinCategory" change="onCategoryChange1" placeholder="JoiningCategory" enabled="true" selectedKey="{InfoDetailLocalMDL>/JoinCaste}"
+												valueState="{InfoDetailLocalMDL>/JoinCategoryVs}" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="GEN" text="General"/>
+												<core:Item key="SC" text="SC"/>
+												<core:Item key="ST" text="ST"/>
+												<core:Item key="OBC" text="OBC"/>
+											</ComboBox>
+											<Label text="Actual Category" required="false"/>
+											<ComboBox id="idActualCategory" placeholder="ActualCategory" enabled="true" selectedKey="{InfoDetailLocalMDL>/ActualCaste}"
+												valueState="{InfoDetailLocalMDL>/ActualCategoryVs}" change="onActualCategoryChange1" editable="{InfoDetailLocalMDL>/DataEditable}">
+												<core:Item key="0" text=""/>
+												<core:Item key="GEN" text="General"/>
+												<core:Item key="SC" text="SC"/>
+												<core:Item key="ST" text="ST"/>
+												<core:Item key="OBC" text="OBC"/>
+											</ComboBox>
+											
+											<Label text="Join Sub-Category" required="false"/>
+											<Input id="idJoinSubCategory" value="{InfoDetailLocalMDL>/JoinSubCategory}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/JoinSubCategoryVs}"/>
+											<Label text="Actual Sub-Category" required="false"/>
+											<Input id="idActualSubCategory" value="{InfoDetailLocalMDL>/ActualSubCategory}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/ActualSubCategoryVs}"/>
+											<Label text="Identity Mark" required="false"/>
+											<Input id="idIdentityM1" value="{InfoDetailLocalMDL>/IdentityM1}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/IdentityM1Vs}"/>
+												<Label text="Mobile Number" required="true"/>
+											<Input id="idMobNumber" value="{InfoDetailLocalMDL>/PhoneNo}" change="onMobNoChange" valueState="{InfoDetailLocalMDL>/MobNumberVs}"
+											valueStateText="Enter 10 digits only" editable="{InfoDetailLocalMDL>/DataEditable}"/>
+											<Label text="Email" required="true"/>
+											<Input id="idEmail" value="{InfoDetailLocalMDL>/Email}" change="onEmailChange" 
+												valueState="{InfoDetailLocalMDL>/EmailVs}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueStateText="Invalid Email ID"/>
+											<!--<Label text="Identity Mark 2" required="false"/>-->
+											<!--<Input id="idIdentityM2" value="{InfoDetailLocalMDL>/IdentityM2}" editable="{InfoDetailLocalMDL>/DataEditable}"-->
+											<!--	valueState="{InfoDetailLocalMDL>/IdentityM2Vs}"/>-->
+											<!--<Label text="Identity Mark 3" required="false"/>-->
+											<!--<Input id="idIdentityM3" value="{InfoDetailLocalMDL>/IdentityM3}" editable="{InfoDetailLocalMDL>/DataEditable}"-->
+											<!--	valueState="{InfoDetailLocalMDL>/IdentityM3Vs}"/>-->
+                                            <Label text=""/>
+                                            <Label text=""/>
+                                            <!--<Button visible="{InfoDetailLocalMDL>/BtnSubmit}" id="idBtnSubmit" type="Accept" width="10rem" text="Submit" icon="sap-icon://save" press="onPressSave"/>-->
+											<!--<Label text="{i18n>DownloadAttachment}" id="idAttachmentName" visible="false"/>-->
+											<!--<Link text="{InfoDetailLocalMDL>/AppName}" href="{InfoDetailLocalMDL>/AttachNameHref}" target="_blank" wrapping="true"-->
+											<!--    visible="{InfoDetailLocalMDL>/AttachNameHrefVsbl}"/>-->
+											<core:Title text=""/>
+										
+											<Label text="Aadhar Number" required="true"/>
+											<Input id="idAadharNo" change="onAadharChange1" value="{InfoDetailLocalMDL>/AadharNo}" valueState="{InfoDetailLocalMDL>/AadharNoVs}"
+												valueStateText="Enter 12 digit only" editable="{InfoDetailLocalMDL>/DataEditable}"/>
+											<Label text="PAN" required="true"/>
+											<Input id="idPAN" change="onPanChange1" value="{InfoDetailLocalMDL>/PanNo}" valueState="{InfoDetailLocalMDL>/PANVs}"
+												valueStateText="Invalid PAN No." editable="{InfoDetailLocalMDL>/DataEditable}"/>
+											<Label text="Passport" required="false"/>
+											<Input id="idPassportNo" change="onPassportChange1" value="{InfoDetailLocalMDL>/PassportNo}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/PassportNoVs}" maxLength="12"/>
+											<Label text="Voter ID" required="false"/>
+											<Input id="idVoterId" change="onVoterIdChange1" value="{InfoDetailLocalMDL>/VoterId}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/VoterIdVs}" maxLength="10"/>
+											<Label text="PRAN No." required="false"/>
+											<Input id="idPRAN"  value="{InfoDetailLocalMDL>/PranNo}" valueState="{InfoDetailLocalMDL>/PRANVs}"
+												 editable="false" visible="{InfoDetailLocalMDL>/BtnEditable}"/>	
+											<Label text="Driving License" required="false"/>
+											<Input id="idDriverLicId" change="onDriverLicIdChange1" value="{InfoDetailLocalMDL>/DriverLicId}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/DriverLicIdVs}" maxLength="20"/>
+											<!--<Label text="Trade Union" required="true"/>-->
+											<!--<Input id="idTrade" value="{InfoDetailLocalMDL>/MemType}" visible="{InfoDetailLocalMDL>/MemTypeEditable}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<!--<ComboBox id="idMemType" placeholder="{i18n>MemType}" enabled="true" selectedKey="{InfoDetailLocalMDL>/MemType}"-->
+											<!--	valueState="{InfoDetailLocalMDL>/MemTypeVs}" visible="{InfoDetailLocalMDL>/MemTypeEditable}" editable="{InfoDetailLocalMDL>/MemTypeEditable}" change="onSelectMemType">-->
+											<!--	<core:Item key="0" text=""/>-->
+											<!--	<core:Item key="Y000" text="No Union"/>-->
+											<!--	<core:Item key="Y001" text="AIBEA/AIBOA"/>-->
+											<!--	<core:Item key="Y002" text="INTUC"/>-->
+											<!--	<core:Item key="Y003" text="NOBW/BOMOO"/>-->
+											<!--	<core:Item key="Y004" text="SENA"/>-->
+											<!--	<core:Item key="Y005" text="SCST PUNE"/>-->
+											<!--	<core:Item key="Y006" text="SCST NAGPUR"/>-->
+											<!--	<core:Item key="Y007" text="NAVA NIRMAN"/>-->
+											<!--</ComboBox>-->
+											<!--<Label text="{i18n>Membership Fee}" required="true"/>-->
+											<!--<Input id="idMemFee" value="{InfoDetailLocalMDL>/MemAmt}" visible="{InfoDetailLocalMDL>/MemAmtEditable}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<!--<Label text="Welfare Union" required="true"/>-->
+											<!--<Input id="idWelfare" value="{InfoDetailLocalMDL>/MemType2}" visible="{InfoDetailLocalMDL>/MemTypeEditable}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<!--<Label text="{i18n>Membership Fee}" required="true"/>-->
+											<!--<Input id="idMemFee2" value="{InfoDetailLocalMDL>/MemAmt}" visible="{InfoDetailLocalMDL>/MemAmtEditable}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<!--<Label text="Country" required="false"/>-->
+											<!--<MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleCountry" showSuggestion="true"-->
+											<!--	editable="{InfoDetailLocalMDL>/DataEditable}" value="{InfoDetailLocalMDL>/CountryDesc}" id="idCountry"-->
+											<!--	valueState="{InfoDetailLocalMDL>/CountryVs}"></MultiInput>-->
+											<!--<Label text="Valid From" required="false"/>-->
+											<!--<DatePicker id="idValidFrom" value="{path: 'InfoDetailLocalMDL>/ValidFrom', type: 'sap.ui.model.type.Date'}" change="ValidFromChange"-->
+											<!--	valueState="{InfoDetailLocalMDL>/ValidFromVs}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<!--<Label text="Valid To" required="false"/>-->
+											<!--<DatePicker id="idValidTo" value="{path: 'InfoDetailLocalMDL>/ValidTo', type: 'sap.ui.model.type.Date'}" change="ValidToChange"-->
+											<!--	valueState="{InfoDetailLocalMDL>/ValidToVs}" editable="{InfoDetailLocalMDL>/DataEditable}"/>-->
+											<Label text="Vehicle Four Wheeler" required="false"/>
+											<Input id="idVehicle_4w" value="{InfoDetailLocalMDL>/Vehicle_4w}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/Vehicle_4wVs}" change="onVehicleFourWChange1" maxLength="12"/>
+											<Label text="Fuel (Four Wheeler)" required="false"/>
+											<!--<Input id="idVehicleType2" value="{InfoDetailLocalMDL>/VehicleType2}" editable="{InfoDetailLocalMDL>/DataEditable}"-->
+											<!--	valueState="{InfoDetailLocalMDL>/VehicleType2Vs}"/>-->
+											<ComboBox id="idVehicleType2" selectedKey="{InfoDetailLocalMDL>/VehicleType2}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/VehicleType2Vs}">
+												<core:Item key="P" text="Petrol"/>
+												<core:Item key="D" text="Diesel"/>
+												<core:Item key="E" text="Electric"/>
+												<core:Item key="C" text="CNG"/>
+											</ComboBox>
+                                            <Label text="Vehicle Two Wheeler" required="false"/>
+											<Input id="idVehicle_2w" value="{InfoDetailLocalMDL>/Vehicle_2w}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/Vehicle_2wVs}" change="onVehicleTwoWChange1" maxLength="12"/>
+											<Label text="Fuel (Two Wheeler)" required="false"/>
+											<!--<Input id="idVehicleType1" value="{InfoDetailLocalMDL>/VehicleType1}" editable="{InfoDetailLocalMDL>/DataEditable}"-->
+											<!--	valueState="{InfoDetailLocalMDL>/VehicleType1Vs}"/>-->
+											<ComboBox id="idVehicleType1" selectedKey="{InfoDetailLocalMDL>/VehicleType1}" editable="{InfoDetailLocalMDL>/DataEditable}"
+												valueState="{InfoDetailLocalMDL>/VehicleType1Vs}">
+												<core:Item key="P" text="Petrol"/>
+												<core:Item key="D" text="Diesel"/>
+												<core:Item key="E" text="Electric"/>
+												<core:Item key="C" text="CNG"/>
+											</ComboBox>
+											<!--<Label text="Type of Attachment" required="false" visible="{InfoDetailLocalMDL>/FileUploadVisible}"/>-->
+											<!--<ComboBox id="idTypeofAttachment" change="onTypeofAttachmentChange" placeholder="Type of Attachment" enabled="true"-->
+											<!--	visible="{InfoDetailLocalMDL>/FileUploadVisible}">-->
+											<!--	<core:Item key="ReqAadharAttchmnt" text="ReqAadharAttchmnt"/>-->
+											<!--	<core:Item key="ReqPanAttchmnt" text="ReqPanAttchmnt"/>-->
+											<!--	<core:Item key="ReqPassportAttchmnt" text="ReqPassportAttchmnt"/>-->
+											<!--	<core:Item key="ReqVoterIdAttchmnt" text="ReqVoterIdAttchmnt"/>-->
+											<!--	<core:Item key="ReqDriverLicIdAttchmnt" text="ReqDriverLicIdAttchmnt"/>-->
+           <!--                                     <core:Item key="ReqCategoryAttchmnt" text="ReqCategoryAttchmnt"/>-->
+											<!--	<core:Item key="ReqGenderAttchmnt" text="ReqGenderAttchmnt"/>-->
+											<!--	<core:Item key="ReqReligionAttchmnt" text="ReqReligionAttchmnt"/>-->
+											<!--</ComboBox>-->
+                                            <Label  text="Req. Attachments"/>
+                                            <Select id="idAttachmentLabel" visible="{InfoDetailLocalMDL>/FileUploadVisible}"
+                                                items="{/results}" change="onTypeofAttachmentChange1" selectedKey="{InfoDetailLocalMDL>/TypeOfAttchmntSel1}">
+                                            <core:Item key="{key}" text="{text}" />
+                                            </Select>
+                                            <Label text="Attachment" required="false" visible="{InfoDetailLocalMDL>/FileUploadVisible}"/>
+											<VBox>
+												<u:FileUploader id="idfileUploader" tooltip="Upload your file" fileType="PDF,JPG" value="{InfoDetailLocalMDL>/AppName}"
+													enabled="{InfoDetailLocalMDL>/AprvrBlckVisible}" valueStateText="Unable to Upload"
+													valueState="{InfoDetailLocalMDL>/AttachmntVs}" visible="{InfoDetailLocalMDL>/FileUploadVisible}" change="onfile_Attach1"/>
+												<Button visible="{InfoDetailLocalMDL>/FileUploadVisible}" id="idBtnUpload" text="Upload" icon="sap-icon://upload"
+													press="onUploadPress"/>
+												<!--<Text text="In case of more attachments please ZIP them" visible="{InfoDetailLocalMDL>/FileUploadVisible}"/>-->
+												
+												<!--<Table id="idTableAttachd" items="{AttachdTableMDL>/}" visible="{InfoDetailLocalMDL>/FileUploadVisible}">-->
+            <!--                                        <columns>-->
+            <!--                                            <Column>-->
+            <!--                                                <Text text="Type of Attachment"/>-->
+            <!--                                            </Column>-->
+            <!--                                            <Column>-->
+            <!--                                                <Text text="File Name"/>-->
+            <!--                                            </Column>-->
+            <!--                                        </columns>-->
+            <!--                                        <items>-->
+            <!--                                            <ColumnListItem>-->
+            <!--                                                <cells>-->
+            <!--                                                    <Text text="{AttachdTableMDL>Typeofattmnt}"/>-->
+            <!--                                                    <Text text="{AttachdTableMDL>AttmntName}"/>-->
+            <!--                                                </cells>-->
+            <!--                                            </ColumnListItem>-->
+            <!--                                        </items>-->
+									   <!--         </Table>-->
+											
+											</VBox>
+                                        </f:content>
+									</f:SimpleForm>
+								</VBox>
+								<!--</Panel>-->
+							</uxap:blocks>
+						</uxap:ObjectPageSubSection>
+						</uxap:subSections>
+				</uxap:ObjectPageSection>
+				
+				
+<uxap:ObjectPageSection titleUppercase="false" title="my section">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="Languages Known" titleUppercase="false">
+							<uxap:blocks>
+								<VBox>
+								<!--<Panel expandable="true" expanded="false" headerText="Languages Known" width="auto" class="sapUiResponsiveMargin">-->
+									<HBox justifyContent='End'>
+										<Button visible="{LangKwnLocalMDL>/BtnEditLangKwnVisible}" id="idBtnEditLangKwn" class="sapUiSizeCompact" type="Transparent" text="Edit" icon="sap-icon://edit"
+											press="onPressLangKwnEdit"/>
+										<Button visible="{LangKwnLocalMDL>/BtnCancelLangKwnVisible}" id="idBtnCancelLangKwn" type="Transparent" text="Cancel"
+											icon="sap-icon://cancel" press="onPressLangKwnCancel"/>
+									</HBox>
+									<!-- <VBox class="sapUiSmallMargin"> -->
+										<!-- <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="12" labelSpanL="8" labelSpanM="6" labelSpanS="6"
+											adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="4" columnsL="4" columnsM="4"
+											singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+											<f:content>
+
+                                                <core:Title text=""/>
+												<Label text="Languages">
+													<layoutData>
+                                                        <layout:GridData span="L4 M5 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<Select forceSelection="false" width="15rem" id="idLanguages" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs}" change="onSelectLangKwn">
+													<items>
+														<core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+													</items>
+													<layoutData>
+                                                        <layout:GridData span="L8 M5 S5"/>
+                                                    </layoutData>
+												</Select>
+												<core:Title text=""/>
+												<Label text="Speak">
+													<layoutData>
+                                                        <layout:GridData span="L3 M7 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<CheckBox id="idSpeak" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Speak}"/>
+												<core:Title text=""/>
+												<Label text="Read">
+													<layoutData>
+                                                        <layout:GridData span="L3 M7 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<CheckBox id="idRead" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Read}"/>
+												<core:Title text=""/>
+												<Label text="Write"/>
+												<CheckBox id="idWrite" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Write}"/>
+
+                                                <core:Title text=""/>
+												<Label text="Languages">
+													<layoutData>
+                                                        <layout:GridData span="L4 M5 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<Select forceSelection="false" width="15rem" id="idLanguages21" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language2}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs}" change="onSelectLangKwn">
+													<items>
+														<core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+													</items>
+													<layoutData>
+                                                        <layout:GridData span="L8 M5 S5"/>
+                                                    </layoutData>
+												</Select>
+												<core:Title text=""/>
+												<Label text="Speak">
+													<layoutData>
+                                                        <layout:GridData span="L3 M7 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<CheckBox id="idSpeak2" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Speak2}"/>
+												<core:Title text=""/>
+												<Label text="Read">
+													<layoutData>
+                                                        <layout:GridData span="L3 M7 S5"/>
+                                                    </layoutData>
+                                                </Label>
+												<CheckBox id="idRead2" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Read2}"/>
+												<core:Title text=""/>
+												<Label text="Write"/>
+												<CheckBox id="idWrite2" enabled="{LangKwnLocalMDL>/LangKwnEnabled}"
+													selected="{LangKwnLocalMDL/Write2}"/>
+
+											</f:content>
+										</f:SimpleForm> -->
+									<!-- </VBox> -->
+									<!-- <Button visible="{LangKwnLocalMDL>/BtnAddLangKwnVisible}" id="idBtnAddLangKwn" text="Add Detail" icon="sap-icon://add-product"
+										press="onPressAddLangKwn"/>
+									<Button visible="{LangKwnLocalMDL>/BtnDelLangKwnVisible}" id="idBtnDeleteLangKwn" type="Reject" text="Delete Detail"
+										icon="sap-icon://delete" press="onPressDeleteLangKwn"/> -->
+									<Table id="idTableLangKwn" selectionChange="onSelectionLangKwnChange">
+										<columns>
+											<Column minScreenWidth="Phone" width="10rem">
+												<Text text="Languages"/>
+											</Column>
+											<Column minScreenWidth="Phone">
+												<Text text="Speak"/>
+											</Column>
+											<Column minScreenWidth="Phone">
+												<Text text="Read"/>
+											</Column>
+											<Column minScreenWidth="Phone">
+												<Text text="Write"/>
+											</Column>
+										</columns>
+										<items>
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100%" id="idLanguages1" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language1}" tooltip="Language" valueState="{LangKwnLocalMDL>/LanguageVs1}" change="onPressLang" wrapItemsText="true">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB1}" selected="{LangKwnLocalMDL>/Speak1}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB1}" selected="{LangKwnLocalMDL>/Read1}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB1}" selected="{LangKwnLocalMDL>/Write1}"/>
+                                            </cells>
+											</ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages2" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" wrapItemsText="false"
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language2}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs2}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}" />
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB2}" selected="{LangKwnLocalMDL>/Speak2}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB2}" selected="{LangKwnLocalMDL>/Read2}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB2}" selected="{LangKwnLocalMDL>/Write2}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages3" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language3}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs3}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB3}" selected="{LangKwnLocalMDL>/Speak3}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB3}" selected="{LangKwnLocalMDL>/Read3}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB3}" selected="{LangKwnLocalMDL>/Write3}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages4" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language4}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs4}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB4}" selected="{LangKwnLocalMDL>/Speak4}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB4}" selected="{LangKwnLocalMDL>/Read4}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB4}" selected="{LangKwnLocalMDL>/Write4}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages5" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language5}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs5}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB5}" selected="{LangKwnLocalMDL>/Speak5}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB5}" selected="{LangKwnLocalMDL>/Read5}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB5}" selected="{LangKwnLocalMDL>/Write5}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages6" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language6}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs6}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB6}" selected="{LangKwnLocalMDL>/Speak6}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB6}" selected="{LangKwnLocalMDL>/Read6}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB6}" selected="{LangKwnLocalMDL>/Write6}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages7" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language7}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs7}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB7}" selected="{LangKwnLocalMDL>/Speak7}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB7}" selected="{LangKwnLocalMDL>/Read7}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB7}" selected="{LangKwnLocalMDL>/Write7}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages8" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language8}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs8}" change="onPressLang"> 
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB8}" selected="{LangKwnLocalMDL>/Speak8}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB8}" selected="{LangKwnLocalMDL>/Read8}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB8}" selected="{LangKwnLocalMDL>/Write8}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages9" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language9}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs9}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB9}" selected="{LangKwnLocalMDL>/Speak9}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB9}" selected="{LangKwnLocalMDL>/Read9}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB9}" selected="{LangKwnLocalMDL>/Write9}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages10" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language10}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs10}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB10}" selected="{LangKwnLocalMDL>/Speak10}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB10}" selected="{LangKwnLocalMDL>/Read10}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB10}" selected="{LangKwnLocalMDL>/Write10}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages11" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language11}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs11}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB11}" selected="{LangKwnLocalMDL>/Speak11}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB11}" selected="{LangKwnLocalMDL>/Read11}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB11}" selected="{LangKwnLocalMDL>/Write11}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+                                            <ColumnListItem>
+                                            <cells>
+                                                <Select forceSelection="false" width="100rem" id="idLanguages12" items="{oLanguageModel>/LanguageList}" enabled="{LangKwnLocalMDL>/LangKwnEditable}" 
+                                                showSecondaryValues="false" selectedKey="{LangKwnLocalMDL>/Language12}" tooltip="{oLanguageModel>Language}" valueState="{LangKwnLocalMDL>/LanguageVs12}" change="onPressLang">
+                                                <items>
+                                                    <core:Item key="{oLanguageModel>Language}" text="{oLanguageModel>Description}"/>
+                                                </items>
+                                                </Select>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB12}" selected="{LangKwnLocalMDL>/Speak12}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB12}" selected="{LangKwnLocalMDL>/Read12}"/>
+                                                <CheckBox enabled="{LangKwnLocalMDL>/LangKwnEditableCB12}" selected="{LangKwnLocalMDL>/Write12}"/>
+                                            </cells>
+                                            </ColumnListItem>
+
+										</items>
+									</Table>
+
+                                    <Button visible="{LangKwnLocalMDL>/BtnAddLangKwnVisible}" id="idBtnAddLangKwn" text="Submit Detail" icon="sap-icon://add-product"
+										press="onPressSubmitLangKwn"/>
+									<!-- <Button visible="{LangKwnLocalMDL>/BtnUpdLangKwnVisible}" id="idBtnDeleteLangKwn" type="Reject" text="Delete Detail"
+										icon="sap-icon://delete" press="onPressDeleteLangKwn"/> -->
+
+								<!--</Panel>-->
+								</VBox>
+							</uxap:blocks>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				
+				<uxap:ObjectPageSection titleUppercase="false" title="Section3">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="Foreign Tour Details">
+							<uxap:blocks>
+								<VBox>
+                                    <HBox justifyContent='End'>
+										<Button visible="{ForeignTLocalMDL>/BtnEditForeignTVisible}" id="idBtnEditForeignT" type="Transparent" text="Edit" icon="sap-icon://edit"
+											press="onPressForeignTEdit"/>
+										<Button visible="{ForeignTLocalMDL>/BtnCancelForeignTVisible}" id="idBtnCancelForeignT" type="Transparent" text="Cancel"
+											icon="sap-icon://cancel" press="onPressForeignTCancel"/>
+									</HBox>
+                                    <VBox>
+                                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+										adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+										singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+                                        <f:content>
+                                            <core:Title text=""/>
+                                            <Label text="Country" required="true"/>
+                                            <MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleCountryForeignT" showSuggestion="true"
+                                                editable="{ForeignTLocalMDL>/DataEditable}" value="{ForeignTLocalMDL>/CountryText}" id="idCountryForeignT"
+                                                valueState="{ForeignTLocalMDL>/CountryForeignTVs}" width="100%">
+                                            </MultiInput>
+											
+                                            <Input showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleCountryForeignTP" showSuggestion="true"
+                                                editable="{ForeignTLocalMDL>/DataEditable}" value="{ForeignTLocalMDL>/CountryText}" id="idCountryForeignTP"
+                                                valueState="{ForeignTLocalMDL>/CountryForeignTVs}" width="100%">
+                                            </Input>
+
+                                            <Label text="Start Date" required="true"/>
+                                            <DatePicker id="idStartDateForeignT" value="{path: 'ForeignTLocalMDL>/Sdate', type: 'sap.ui.model.type.Date'}"
+                                                change="StartDateForeignTChange" valueState="{ForeignTLocalMDL>/StartDateForeignTVs}" editable="{ForeignTLocalMDL>/DataEditable}"/>
+                                            <Label text="End Date" required="true"/>
+                                            <DatePicker id="idEndDateForeignT" value="{path: 'ForeignTLocalMDL>/Edate', type: 'sap.ui.model.type.Date'}"
+                                                change="EndDateForeignTChange" valueState="{ForeignTLocalMDL>/EndDateForeignTVs}" editable="{ForeignTLocalMDL>/DataEditable}"/>
+                                            <core:Title text=""/>
+                                            <Label text="Remarks" required="false" />
+											<Input id="idRemarks" value="{ForeignTLocalMDL>/Text}" placeholder="Max 150 characters allowed." valueState="{ForeignTLocalMDL>/TextVs}"
+												editable="{ForeignTLocalMDL>/DataEditable}" maxLength="150"/>
+                                            <Label text="Attachment" required="true" visible="{ForeignTLocalMDL>/FileUploadVisible}"/>
+											<VBox>
+												<u:FileUploader id="idfileUploader2" tooltip="Upload your file" fileType="PDF,JPG" value="{ForeignTLocalMDL>/AppName}"
+													valueStateText="Unable to Upload"
+													valueState="{ForeignTLocalMDL>/AttachmntVs}" visible="{ForeignTLocalMDL>/FileUploadVisible}" change="onfile_Attach2"/>
+												<Button visible="{ForeignTLocalMDL>/FileUploadVisible}" id="idBtnUpload2" text="Upload" icon="sap-icon://upload"
+													press="onUploadPress2"/>
+												<!--<Text text="In case of more attachments please ZIP them" visible="{InfoDetailLocalMDL>/FileUploadVisible}"/>-->
+											</VBox>
+                                        </f:content>
+									</f:SimpleForm>
+                                    </VBox>
+								<HBox>
+                                <Button visible="{ForeignTLocalMDL>/BtnAddForeignTVisible}" id="idBtnAddForeignT" text="Submit Detail"
+                                    icon="sap-icon://add-product" press="onPressAddForeignT"/>
+                                <Button visible="{ForeignTLocalMDL>/BtnEdtDelForeignTVisible}" id="idBtnUpdateForeignT" text="Update Detail"
+                                    icon="sap-icon://edit" press="onPressUpdateForeignT"/>
+                                <!--<Button visible="{ForeignTLocalMDL>/BtnEdtDelForeignTVisible}" id="idBtnDeleteForeignT" type="Reject" text="Delete Detail"-->
+                                <!--    icon="sap-icon://delete" press="onPressDeleteForeignT"/>-->
+                                </HBox>  
+								<ScrollContainer vertical="true">
+									<Table id="idTableForeignT" items="{ForeignTTableMDL>/}" mode="SingleSelectLeft" selectionChange="onSelectionForeignTChange" sticky="ColumnHeaders" growing="true">
+									<!--<Table id="idTableForeignT" items="{ForeignTTableMDL>/}" selectionChange="onSelectionForeignTChange">-->
+										<columns>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Country"/>
+											</Column>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Start Date"/>
+											</Column>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="End Date"/>
+											</Column>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Remarks"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem>
+												<cells>
+													<Text text="{ForeignTTableMDL>CountryText}" width="10rem"/>
+													<Text text="{ForeignTTableMDL>Sdate}" width="10rem"/>
+													<Text text="{ForeignTTableMDL>Edate}" width="10rem"/>
+													<Text text="{ForeignTTableMDL>Text}" width="10rem"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</ScrollContainer>
+                                </VBox>
+							</uxap:blocks>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				
+				<uxap:ObjectPageSection titleUppercase="false" title="Section4">
+					<uxap:subSections>
+						<uxap:ObjectPageSubSection title="Visa Details">
+							<uxap:blocks>
+								<VBox>
+									<HBox justifyContent='End'>
+										<Button visible="{VisaLocalMDL>/BtnEditVisaVisible}" id="idBtnEditVisa" type="Transparent" text="Edit" icon="sap-icon://edit"
+											press="onPressVisaEdit"/>
+										<Button visible="{VisaLocalMDL>/BtnCancelVisaVisible}" id="idBtnCancelVisa" type="Transparent" text="Cancel"
+											icon="sap-icon://cancel" press="onPressVisaCancel"/>
+									</HBox>
+                                    <VBox>
+                                    <f:SimpleForm editable="true" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="12" labelSpanS="12"
+										adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="2"
+										singleContainerFullSize="false" class="sapUxAPObjectPageSubSectionAlignContent">
+                                        <f:content>
+                                            <core:Title text=""/>
+                                            <Label text="CountryFrel" required="true"/>
+                                            <MultiInput showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleCountryVisa" showSuggestion="true"
+                                                editable="{VisaLocalMDL>/DataEditable}" value="{VisaLocalMDL>/CountryDesc}" id="idCountryVisa"
+                                                valueState="{VisaLocalMDL>/CountryVisaVs}">
+                                            </MultiInput>
+                                            <Input showValueHelp="true" valueHelpOnly="true" valueHelpRequest="handleCountryVisaP" showSuggestion="true"
+                                                editable="{VisaLocalMDL>/DataEditable}" value="{VisaLocalMDL>/CountryDesc}" id="idCountryVisaP"
+                                                valueState="{VisaLocalMDL>/CountryVisaVs}">
+                                            </Input>
+                                            <Label text="Valid From" required="true"/>
+                                            <DatePicker id="idValidFromVisa" value="{path: 'VisaLocalMDL>/ValidFrom', type: 'sap.ui.model.type.Date'}"
+                                                change="ValidFromVisaChange" valueState="{VisaLocalMDL>/ValidFromVisaVs}" editable="{VisaLocalMDL>/DataEditable}"/>
+                                            <Label text="Valid To" required="true"/>
+                                            <DatePicker id="idValidToVisa" value="{path: 'VisaLocalMDL>/ValidTo', type: 'sap.ui.model.type.Date'}"
+                                                change="ValidToVisaChange" valueState="{VisaLocalMDL>/ValidToVisaVs}" editable="{VisaLocalMDL>/DataEditable}"/>
+                                            <core:Title text=""/>
+                                            <Label text="Attachment" required="true" visible="{VisaLocalMDL>/FileUploadVisible}"/>
+											<VBox>
+												<u:FileUploader id="idfileUploader3" tooltip="Upload your file" fileType="PDF,JPG" value="{VisaLocalMDL>/AppName}"
+													valueStateText="Unable to Upload"
+													valueState="{VisaLocalMDL>/AttachmntVs}" visible="{VisaLocalMDL>/FileUploadVisible}" change="onfile_Attach3"/>
+												<Button visible="{VisaLocalMDL>/FileUploadVisible}" id="idBtnUpload3" text="Upload" icon="sap-icon://upload"
+													press="onUploadPress3"/>
+												<!--<Text text="In case of more attachments please ZIP them" visible="{InfoDetailLocalMDL>/FileUploadVisible}"/>-->
+											</VBox>
+                                        </f:content>
+									</f:SimpleForm>
+                                    </VBox>
+                                    <HBox>
+                                <Button visible="{VisaLocalMDL>/BtnAddVisaVisible}" id="idBtnAddVisa" text="Submit Detail"
+                                    icon="sap-icon://add-product" press="onPressAddVisa"/>
+                                <Button visible="{VisaLocalMDL>/BtnEdtDelVisaVisible}" id="idBtnUpdateVisa" text="Update Detail"
+                                    icon="sap-icon://edit" press="onPressUpdateVisa"/>
+                                <!--<Button visible="{VisaLocalMDL>/BtnEdtDelVisaVisible}" id="idBtnDeleteVisa" type="Reject" text="Delete Detail"-->
+                                <!--    icon="sap-icon://delete" press="onPressDeleteVisa"/>-->
+                                </HBox> 
+								<ScrollContainer vertical="true">   
+									<Table id="idTableVisa" items="{VisaTableMDL>/}" mode="SingleSelectLeft" selectionChange="onSelectionVisaChange" sticky="ColumnHeaders" growing="true">
+									<!--<Table id="idTableVisa" items="{VisaTableMDL>/}" selectionChange="onSelectionVisaChange">-->
+										<columns >
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Country"/>
+											</Column>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Valid From"/>
+											</Column>
+											<Column width="10rem" minScreenWidth="Phone">
+												<Text text="Valid To"/>
+											</Column>
+										</columns>
+										<items>
+											<ColumnListItem>
+												<cells>
+													<Text text="{VisaTableMDL>CountryDesc}" width="10rem"/>
+													<Text text="{VisaTableMDL>ValidFrom}" width="10rem"/>
+													<Text text="{VisaTableMDL>ValidTo}" width="10rem"/>
+												</cells>
+											</ColumnListItem>
+										</items>
+									</Table>
+								</ScrollContainer>	
+								</VBox>
+							</uxap:blocks>
+						</uxap:ObjectPageSubSection>
+					</uxap:subSections>
+				</uxap:ObjectPageSection>
+				
+			</uxap:sections>
+		<!--</uxap:ObjectPageLayout>-->
+		<uxap:footer>
+			<OverflowToolbar id="idFooterToolbar" class="sapUiSizeCompact">
+			 	<content>
+					<ToolbarSpacer/>
+					<Button visible="{InfoDetailLocalMDL>/BtnSubmit}" id="idBtnSubmit" type="Accept" text="Submit" icon="sap-icon://save" class="iosButtonSpacing" press="onPressSave"/>
+					<Button visible="{InfoDetailLocalMDL>/BtnSubmit}" id="idBtnCancel" type="Reject" text="Cancel" icon="sap-icon://cancel" class="iosButtonSpacing" press="onPressCancel"/>
+				</content>
+			</OverflowToolbar>
+		</uxap:footer>
+		</uxap:ObjectPageLayout>
+	<!--</Page>-->
+</mvc:View>
