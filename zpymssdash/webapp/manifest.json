@@ -1,0 +1,101 @@
+{
+  "_version": "1.12.0",
+
+  "sap.app": {
+    "id": "zpymssdash",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json"
+  },
+
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+
+  "sap.ui5": {
+    "flexEnabled": false,
+
+    "dependencies": {
+      "minUI5Version": "1.71.26",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.f": {},
+        "sap.ui.table": {},
+        "sap.ui.comp": {}
+      }
+    },
+
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleUrl": "i18n/i18n.properties"
+        }
+      },
+      "PayrollModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/Payroll.json"
+      }
+    },
+
+    "resources": {
+      "css": [
+        { "uri": "css/style.css" }
+      ]
+    },
+
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewPath": "zpymssdash.view",
+        "viewType": "XML",
+        "controlId": "app",
+        "controlAggregation": "pages"
+      },
+      "routes": [
+        {
+          "pattern": "",
+          "name": "RouteView1",
+          "target": "TargetView1"
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewType": "XML",
+          "viewName": "View1",
+          "viewId": "View1"
+        }
+      }
+    },
+
+    "rootView": {
+      "viewName": "zpymssdash.view.App",
+      "type": "XML",
+      "id": "App"
+    }
+  }
+}

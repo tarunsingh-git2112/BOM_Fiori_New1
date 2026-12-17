@@ -1,0 +1,71 @@
+{
+    "TileData": [
+        {
+            "header": "Personal Information",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "PersonalInfo",
+            "Action": "display",
+            "group": "erm"
+        },
+        {
+            "header": "Organizational Information",
+            "icon": "sap-icon://address-book",
+            "Semantic": "EmployeeInfo",
+            "Action": "display"
+        },
+        {
+            "header": "Bio Data",
+            "icon": "sap-icon://my-sales-order",
+            "Semantic": "BioData",
+            "Action": "display"
+        },
+        {
+            "header": "Bank Information",
+            "icon": "sap-icon://customer-financial-fact-sheet",
+            "Semantic": "BankInfo",
+            "Action": "display"
+        },
+        {
+            "header": "Qualification",
+            "icon": "sap-icon://kpi-managing-my-area",
+            "Semantic": "PersonalInfo",
+            "Action": "displayQualification"
+        },
+        {
+            "header": "Address Information",
+            "icon": "sap-icon://addresses",
+            "Semantic": "ZHCM_ADDRESS",
+            "Action": "display"
+        },
+        {
+            "header": "DMS(Document Upload and Download)",
+            "icon": "sap-icon://create",
+            "Semantic": "DocMgmtServer",
+            "Action": "displayDoc"
+        },
+        {
+            "header": "My Request",
+            "icon": "sap-icon://order-status",
+            "Semantic": "Request",
+            "Action": "display"
+        },
+        {
+            "header": "Upload Photo",
+            "icon": "sap-icon://upload-to-cloud",
+            "Semantic": "ProfilePic",
+            "Action": "upload"
+        },
+        {
+            "header": "My Health",
+            "icon": "sap-icon://nurse",
+            "Semantic": "MyHealth",
+            "Action": "display"
+        },
+        {
+            "header": "My Dependents",
+            "icon": "sap-icon://family-care",
+            "Semantic": "MyDependents",
+            "Action": "display"
+        }
+    ]
+}

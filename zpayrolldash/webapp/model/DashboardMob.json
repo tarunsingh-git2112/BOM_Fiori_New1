@@ -1,0 +1,72 @@
+{
+    "TileDataMob": [
+        {
+            "header": "Payslip",
+            "icon": "sap-icon://lead",
+            "image": "../Images/Payroll-Templates.jpg",
+            "Semantic": "Payroll",
+            "Action": "displayPayslip",
+            "group": "payroll"
+        },
+        {
+            "header": "Income tax",
+            "icon": "sap-icon://increase-line-height",
+            "Semantic": "PayrollTaxDeclaration",
+            "Action": "display"
+        },
+        {
+            "header": "PF Loan Request/Pre-Closure",
+            "icon": "sap-icon://sap-icon://loan",
+            "Semantic": "PFLoan",
+            "Action": "create"
+        },
+        {
+            "header": "Payroll Allowance",
+            "icon": "sap-icon://process",
+            "Semantic": "Payroll",
+            "Action": "displayDetails"
+        },
+        {
+            "header": "Loans/Subscriptions",
+            "icon": "sap-icon://loan",
+            "Semantic": "PayrollSubscription",
+            "Action": "displaySubscription"
+        },
+        {
+            "header": "OT/Bonus",
+            "icon": "sap-icon://time-overtime",
+            "Semantic": "",
+            "Action": ""
+        },
+        {
+            "header": "HRA",
+            "icon": "sap-icon://insurance-house",
+            "Semantic": "Payroll",
+            "Action": "displayHRA"
+        },
+        {
+            "header": "Encashment/Donation",
+            "icon": "sap-icon://sort-descending",
+            "Semantic": "Payroll",
+            "Action": "displayPLencashment"
+        },
+        {
+            "header": "Increment ",
+            "icon": "sap-icon://trend-up",
+            "Semantic": "Payroll",
+            "Action": "displayIncrement"
+        },
+        {
+            "header": "Payroll Deductions",
+            "icon": "sap-icon://batch-payments",
+            "Semantic": "Payroll",
+            "Action": "displayDeductions"
+        },
+        {
+            "header": "PF Statement",
+            "icon": "sap-icon://lead",
+            "Semantic": "Payroll",
+            "Action": "displayPFcertificate"
+        }
+    ]
+}

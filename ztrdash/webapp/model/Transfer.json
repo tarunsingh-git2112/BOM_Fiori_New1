@@ -1,0 +1,29 @@
+{
+    "TileData": [
+        {
+            "header": "Transfer",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "Transfer",
+            "Action": "manage",
+            "group": "transfer"
+        },
+        {
+            "header": "Internal Deputation",
+            "icon": "sap-icon://group",
+            "Semantic": "Transfer",
+            "Action": "InternalDeputation"
+        },
+        {
+            "header": "External Deputation",
+            "icon": "sap-icon://meeting-room",
+            "Semantic": "ZDeputation",
+            "Action": "display"
+        },
+        {
+            "header": "Job Roles/ Job Family",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "Job",
+            "Action": "manage"
+        }
+    ]
+}

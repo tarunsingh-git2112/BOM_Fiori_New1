@@ -1,0 +1,29 @@
+{
+    "TileDataMob": [
+        {
+            "header": "NPS Regisatration",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "ZNPS",
+            "Action": "create",
+            "group": "payroll"
+        },
+        {
+            "header": "PF Withdrawal",
+            "icon": "sap-icon://address-book",
+            "Semantic": "PFWithdrawl",
+            "Action": "create"
+        },
+        {
+            "header": "Furniture",
+            "icon": "sap-icon://order-status",
+            "Semantic": "Furniture",
+            "Action": "request"
+        },
+        {
+            "header": "Emp. Dashboard",
+            "icon": "sap-icon://upload-to-cloud",
+            "Semantic": "Dashboard",
+            "Action": "display"
+        }
+    ]
+}

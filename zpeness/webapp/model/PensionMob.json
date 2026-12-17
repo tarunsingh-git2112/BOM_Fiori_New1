@@ -1,0 +1,17 @@
+{
+    "TileDataMob": [
+        {
+            "header": "Pension Payslip",
+            "icon": "sap-icon://lead",
+            "Semantic": "PensionPayroll",
+            "Action": "displayPayslip",
+            "group": "pension"
+        },
+        {
+            "header": "Penioner Income tax",
+            "icon": "sap-icon://insurance-house",
+            "Semantic": "PensionerIncomeTax",
+            "Action": "create"
+        }
+    ]
+}

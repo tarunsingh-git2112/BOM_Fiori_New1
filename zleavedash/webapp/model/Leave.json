@@ -1,0 +1,23 @@
+{
+    "TileData": [
+        {
+            "header": "Leave Management",
+            "icon": "sap-icon://activity-2",
+            "Semantic": "LeaveRequest",
+            "Action": "approve",
+            "group": "leave"
+        },
+        {
+            "header": "Attendance Register Approval",
+            "icon": "sap-icon://rhombus-milestone",
+            "Semantic": "AttendanceRegister",
+            "Action": "approve"
+        },
+        {
+            "header": "Strike Report",
+            "icon": "sap-icon://contacts",
+            "Semantic": "LeaveRequest",
+            "Action": "displayStrike"
+        }
+    ]
+}

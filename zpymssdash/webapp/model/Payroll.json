@@ -1,0 +1,35 @@
+{
+    "TileData": [
+        {
+            "header": "Payroll Approver",
+            "icon": "sap-icon://batch-payments",
+            "Semantic": "Payroll",
+            "Action": "approve",
+            "group": "payroll"
+        },
+        {
+            "header": "NPS Approver",
+            "icon": "sap-icon://activity-2",
+            "Semantic": "ZNPS",
+            "Action": "approve"
+        },
+        {
+            "header": "PF Withdrwal Approver",
+            "icon": "sap-icon://my-sales-order",
+            "Semantic": "PFWithdrawl",
+            "Action": "approve"
+        },
+        {
+            "header": "Furniture Approval",
+            "icon": "sap-icon://monitor-payments",
+            "Semantic": "Furniture",
+            "Action": "approve"
+        },
+        {
+            "header": "Subsistence Allowance",
+            "icon": "sap-icon://customer-financial-fact-sheet",
+            "Semantic": "SubsistenceAllowance",
+            "Action": "createReqSubsis"
+        }
+    ]
+}

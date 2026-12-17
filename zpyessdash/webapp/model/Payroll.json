@@ -1,0 +1,42 @@
+{
+    "TileData": [
+        {
+            "header": "NPS Regisatration",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "ZNPS",
+            "Action": "create",
+            "group": "payroll"
+        },
+        {
+            "header": "PF Withdrawal",
+            "icon": "sap-icon://address-book",
+            "Semantic": "PFWithdrawl",
+            "Action": "create"
+        },
+        {
+            "header": "NPS Remmitance Status",
+            "icon": "sap-icon://create",
+            "Semantic": "ZNPS",
+            "Action": "status"
+        },
+        {
+            "header": "Furniture",
+            "icon": "sap-icon://order-status",
+            "Semantic": "Furniture",
+            "Action": "request"
+        },
+        {
+            "header": "Emp. Dashboard",
+            "icon": "sap-icon://upload-to-cloud",
+            "Semantic": "Dashboard",
+            "Action": "display"
+        },
+        {
+            "header": "Perquisite TDS Undertaking",
+            "icon": "sap-icon://Fiori2/F0004",
+            "Semantic": "znps_it",
+            "Action": "display",
+            "group": "payroll"
+        }
+    ]
+}

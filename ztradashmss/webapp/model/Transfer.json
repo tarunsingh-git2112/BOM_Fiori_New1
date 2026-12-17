@@ -1,0 +1,29 @@
+{
+    "TileData": [
+        {
+            "header": "Transfer",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "Transfer",
+            "Action": "display",
+            "group": "transfer"
+        },
+        {
+            "header": "Internal Deputation",
+            "icon": "sap-icon://group",
+            "Semantic": "ZDeputation",
+            "Action": "monitor"
+        },
+        {
+            "header": "External Deputation",
+            "icon": "sap-icon://meeting-room",
+            "Semantic": "ZDeputation",
+            "Action": "manage"
+        },
+        {
+            "header": "Job Rotation",
+            "icon": "sap-icon://employee-pane",
+            "Semantic": "Job",
+            "Action": "display"
+        }
+    ]
+}

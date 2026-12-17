@@ -1,0 +1,53 @@
+{
+    "TileData": [
+        {
+            "header": "Labour Law Request",
+            "icon": "sap-icon://customer-briefing",
+            "Semantic": "LabourLawHRMRequest",
+            "Action": "create",
+            "group": "legal"
+        },
+        {
+            "header": "Litigation",
+            "icon": "sap-icon://address-book",
+            "Semantic": "Legal",
+            "Action": "CreateCase"
+        },
+        {
+            "header": "Complaint Request",
+            "icon": "sap-icon://my-sales-order",
+            "Semantic": "LegalComplaint",
+            "Action": "create"
+        },
+        {
+            "header": "Legal Financial Support",
+            "icon": "sap-icon://request",
+            "Semantic": "Legal_Financial_Service",
+            "Action": "create"
+        },
+        {
+            "header": "Compliance Requestor",
+            "icon": "sap-icon://request",
+            "Semantic": "LegalCompliance",
+            "Action": "create"
+        },
+        {
+            "header": "Annexure Request",
+            "icon": "sap-icon://attachment-e-pub",
+            "Semantic": "AnnextureRequest",
+            "Action": "create"
+        },
+        {
+            "header": "Legal Compliance",
+            "icon": "sap-icon://create",
+            "Semantic": "Legal",
+            "Action": "Inspection"
+        },
+        {
+            "header": "Compliance Department Declaration",
+            "icon": "sap-icon://order-status",
+            "Semantic": "Legal",
+            "Action": "CPLDLDesk"
+        }
+    ]
+}

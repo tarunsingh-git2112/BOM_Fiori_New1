@@ -1,0 +1,23 @@
+{
+    "TileData": [
+        {
+            "header": "Terminal Benefits",
+            "icon": "sap-icon://batch-payments",
+            "Semantic": "TerminalBenefits",
+            "Action": "display",
+            "group": "terminal"
+        },
+        {
+            "header": "VRS & Resignation",
+            "icon": "sap-icon://request",
+            "Semantic": "Resignation",
+            "Action": "create"
+        },
+        {
+            "header": "Exit Application",
+            "icon": "sap-icon://my-sales-order",
+            "Semantic": "TerminalBenefits",
+            "Action": "ExitDisplay"
+        }
+    ]
+}
