@@ -1,0 +1,446 @@
+<mvc:View controllerName="zterminalbenefits.controller.PF" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="{oGlobalModel>/PFTitle}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button type="Accept" id="idFull" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Accept" id="idExitFull" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <uxap:ObjectPageLayout
+                    navigate="onChangeSection"
+                    useIconTabBar="true"
+                    id="ObjectPageLayout"
+                    class="sapUiSizeCompact"
+                    showTitleInHeaderContent="true"
+                    alwaysShowContentHeader="false"
+                    preserveHeaderStateOnScroll="false"
+                    headerContentPinnable="true"
+                    isChildPage="true"
+                    enableLazyLoading="false"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle>
+                            <uxap:actions>
+                                <Button id="idOthersSwitchUserBtn" text="Switch User" type='Transparent' class="sapUiSizeCompact" press="onPressSwitchUser" />
+                                <Button id="idSelfSwitchUserBtn" text="Self" type='Transparent' class="sapUiSizeCompact" press="onPressSelfUser" />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <Title text="Name: {PfLocalMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox wrap="Wrap" fitContainer="true" alignItems="Center">
+                                    <FlexBox wrap="NoWrap" fitContainer="true" alignItems="Center" class="sapUiTinyMarginEnd">
+                                        <Title text="Name: {PfLocalMDL>/Name}" class="color" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title text="PF NUMBER: {PfLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title text="PF NUMBER: {PfLocalMDL>/Pernr}" wrapping="true" />
+                            </uxap:snappedContent>
+                            <uxap:actions />
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+                    <uxap:headerContent>
+                        <HBox justifyContent="SpaceBetween">
+                            <FlexBox justifyContent="SpaceBetween">
+                                <VBox>
+                                    <HBox>
+                                        <Text text="Cadre: {PfLocalMDL>/Cadre}" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text text="Date of Birth: {PfLocalMDL>/Dob}" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                            <FlexBox justifyContent="End" alignItems="End">
+                                <VBox>
+                                    <HBox>
+                                        <Text id="idAppDate" />
+                                    </HBox>
+                                    <HBox>
+                                        <Text id="idBranch" />
+                                    </HBox>
+                                </VBox>
+                            </FlexBox>
+                        </HBox>
+                    </uxap:headerContent>
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="idGratuitySection" title="{oGlobalModel>/PFTitle}" showTitle="true">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="idSub1">
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="idPFDetailsform"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label labelFor="idRG" text="Applicant type" />
+                                                <RadioButtonGroup id="idRG" select="onRadioButtonSelect" columns="2">
+                                                    <RadioButton id="idRB1" text="Employee" class="sapUiTinyMarginEnd" />
+                                                    <RadioButton id="idRB2" text="Claimant of deceased employee" />
+                                                </RadioButtonGroup>
+                                                <Label text="{i18n>FullName}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Name}" editable="false" />
+                                                <Label text="Superannuation/Exit date" />
+                                                <DatePicker change="onResignationDate" width="50%" editable="false" displayFormat="dd/MM/yyyy" id="idResignationDate" visible="true" value="{path: 'PfLocalMDL>/Dos', formatter: 'zterminalbenefits.model.formatter.dateFormat'}" />
+                                                <Label text="{i18n>PFAccountNo}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/PfAccNo}" editable="false" />
+                                                <Label text="{i18n>PAN}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/PanNo}" editable="false" />
+                                                <Label text="{i18n>PFAddress}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Address}" type="Text" editable="false" />
+                                                <Label text="ExitType" wrapping="true" />
+                                                <ComboBox id="idComboExit" selectedKey="{PfLocalMDL>/ExitType}" change="onComboChange">
+                                                    <items>
+                                                        <core:Item key="" text="" />
+                                                        <core:Item key="Superannuation" text="Superannuation" />
+                                                        <core:Item key="VRS" text="VRS" />
+                                                        <core:Item key="CRS" text="CRS" />
+                                                        <core:Item key="Resignation" text="Resignation" />
+                                                        <core:Item key="Terminated" text="Terminated" />
+                                                        <core:Item key="Dismissed" text="Dismissed" />
+                                                        <core:Item key="Expired" text="Expired" />
+                                                        <core:Item key="Discharged" text="Discharged" />
+                                                        <core:Item key="Absconding" text="Absconding" />
+                                                        <core:Item key="Golden Shakehand" text="Golden Shakehand" />
+                                                    </items>
+                                                </ComboBox>
+                                                <Label text="{i18n>Mobile}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/MobileNo}" type="Text" editable="false" />
+                                                <Label text="{i18n>Dob}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Dob}" type="Text" editable="false" />
+                                                <Label text="{i18n>Doj}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Doj}" type="Text" editable="false" />
+                                                <Label text="{i18n>DepBranch}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/BranchText}" editable="false" />
+                                                <Label text="{i18n>ScaleDesg}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/ScaleDesig}" editable="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                        <f:SimpleForm
+                                            id="idPFDetailsform1"
+                                            title="Claimant of deceased employee"
+                                            editable="true"
+                                            visible="false"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4"
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="Name Of Applicant" required="true" wrapping="true" />
+                                                <Input id="idNameApp" value="{PfLocalMDL>/ApplicantName}" change="onChangeInput" />
+                                                <Label text="DOB of Applicant" />
+                                                <DatePicker change="onDOBChange" width="50%" required="true" displayFormat="dd-MM-yyyy" id="idDob" dateValue="{PfLocalMDL>/ApplicantDob}" />
+                                                <Label text="Relation with the employee" required="true" />
+                                                <ComboBox id="idRCombo" selectedKey="{PfLocalMDL>/Relation}" change="onComboChange">
+                                                    <core:Item key="Spouse" text="Spouse" />
+                                                    <core:Item key="Son" text="Son" />
+                                                    <core:Item key="Daughter" text="Daughter" />
+                                                    <core:Item key="Father" text="Father" />
+                                                    <core:Item key="Mother" text="Mother" />
+                                                    <core:Item key="Father in law" text="Father in law" />
+                                                    <core:Item key="Mother in law" text="Mother in Law" />
+                                                    <core:Item key="Son in Law" text="Son in Law" />
+                                                    <core:Item key="Daughter in Law" text="Daughter in Law" />
+                                                    <core:Item key="Others" text="Others" />
+                                                </ComboBox>
+                                                <Label text="Date of Death of Employee" required="true" />
+                                                <DatePicker change="onDOBChange" width="50%" displayFormat="dd-MM-yyyy" id="idDeath" dateValue="{PfLocalMDL>/DeathDate}" />
+                                                <Label text="PAN No. of claimant" wrapping="true" />
+                                                <Input id="idPan" value="{PfLocalMDL>/PanNo2}" maxLength="10" change="onPanChange" />
+                                                <Label text="Adhaar No. of claimant" wrapping="true" />
+                                                <Input id="idAdhar" value="{PfLocalMDL>/AdharNo}" change="onClickAdhar" maxLength="12" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub2" title="Particulars of Last Drawn Salary">
+                                    <VBox>
+                                        <f:SimpleForm
+                                            id="idLastDrawnSalaryForm"
+                                            editable="true"
+                                            layout="ResponsiveGridLayout"
+                                            labelSpanXL="5"
+                                            labelSpanL="5"
+                                            labelSpanM="4
+                    "
+                                            labelSpanS="12"
+                                            adjustLabelSpan="false"
+                                            emptySpanXL="0"
+                                            emptySpanL="0"
+                                            emptySpanM="0"
+                                            emptySpanS="0"
+                                            columnsXL="1"
+                                            columnsL="1"
+                                            columnsM="1"
+                                            singleContainerFullSize="false"
+                                            class="formHiddenTitle"
+                                        >
+                                            <f:content>
+                                                <Label text="{i18n>MonthYear}" wrapping="true" />
+                                                <Input editable="false" value="{path: 'PfLocalMDL>/MonthYear', formatter: 'zterminalbenefits.model.formatter.monthFormat'}" />
+                                                <Label text="{i18n>BasicPay}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/BasicPay}" editable="false" />
+                                                <Label text="{i18n>F.P.A}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/FpaFpp}" editable="false" />
+                                                <Label text="{i18n>P.Q.A}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/PqaPqp}" editable="false" />
+                                                <Label text="{i18n>D.A}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Da}" editable="false" />
+                                                <Label text="{i18n>C.C.A}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/Cca}" editable="false" />
+                                                <Label text="{i18n>H.R.A}" />
+                                                <Input value="{PfLocalMDL>/Hra}" editable="false" />
+                                                <Label text="{i18n>SpecialAllowance}" wrapping="true" />
+                                                <Input value="{PfLocalMDL>/SpclAllow}" editable="false" />
+                                            </f:content>
+                                        </f:SimpleForm>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub3" title="Particulars of Loans Availed">
+                                    <VBox>
+                                        <Panel>
+                                            <Table id="idLoansTable" inset="false" class="sapUiSizeCompact" mode="MultiSelect" items="{oLoansModel>/}">
+                                                <headerToolbar>
+                                                    <OverflowToolbar id="OverflowToolbar">
+                                                        <content>
+                                                            <Title id="Title" text="" level="H4" />
+                                                            <ToolbarSpacer id="ToolbarSpacer" />
+                                                            <Button id="add" text="Add" icon="sap-icon://add" press="_onAddTabRow" type="Ghost" class="sapUiContentPadding" ariaDescribedBy="defaultButtonDescription genericButtonDescription">
+                                                                <layoutData>
+                                                                    <FlexItemData id="FlexItemData" growFactor="1" />
+                                                                </layoutData>
+                                                            </Button>
+                                                            <Button id="delete" text="Delete" icon="sap-icon://delete" press="_onDeleteTabrow" type="Reject" class="sapUiContentPadding" />
+                                                        </content>
+                                                    </OverflowToolbar>
+                                                </headerToolbar>
+                                                <columns>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Loans/Advances Against" />
+                                                    </Column>
+                                                    <!-- <Column id="Desc" minScreenWidth="Phone" demandPopin="true" visible="false">
+                                                        <Text text="Description" />
+                                                    </Column> -->
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="{i18n>Branch}" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Present Balance" wrapping="true" />
+                                                    </Column>
+                                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                                        <Text text="Account No" wrapping="true" />
+                                                    </Column>
+                                                </columns>
+                                                <items>
+                                                    <ColumnListItem>
+                                                        <cells>
+                                                            <ComboBox id="idtype" selectedKey="{oLoansModel>LoansAdvAg}" change="onActionType">
+                                                                <core:Item key="LOANS AGAINST PF" text="LOANS AGAINST PF" />
+                                                                <core:Item key="HOUSING LOAN" text="HOUSING LOAN" />
+                                                                <core:Item key="VEHICLE LOAN" text="VEHICLE LOAN" />
+                                                                <core:Item key="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY" text="LOAN FROM MAHABANK EMPLOYEES CREDIT CO-OP SOCIETY" />
+                                                                <core:Item key="CONSUMER LOAN" text="CONSUMER LOAN" />
+                                                                <core:Item key="EMPLOYEES CASH CREDIT" text="EMPLOYEES CASH CREDIT" />
+                                                                <core:Item key="EDUCATION LOANS" text="EDUCATION LOANS" />
+                                                                <core:Item key="T.A BILLS" text="T.A BILLS" />
+                                                                <core:Item key="LFC BILLS" text="LFC BILLS" />
+                                                                <core:Item key="SALARY" text="SALARY" />
+                                                                <core:Item key="FESTIVAL" text="FESTIVAL" />
+                                                                <core:Item key="FURNITURE" text="FURNITURE ADVANCE" />
+                                                                <core:Item key="OTHERS IF ANY" text="OTHERS IF ANY" />
+                                                            </ComboBox>
+                                                            <!-- <Input value="{oLoansModel>Comments}" editable="false" /> -->
+                                                            <MultiInput id="idBranchSearch" showValueHelp="true" change="onChangeInput" valueHelpOnly="false" valueHelpRequest="handleBranchSet" value="{oLoansModel>Branch}" showSuggestion="true" />
+                                                            <Input type="Number" value="{oLoansModel>PresentBal}" change="onLoanBalanceChange" />
+                                                            <Input value="{oLoansModel>Account}" maxLength="11" change="onChangeInput"/>
+                                                        </cells>
+                                                    </ColumnListItem>
+                                                </items>
+                                            </Table>
+                                            <VBox>
+                                                <Text text="" />
+                                                <Text text="Total period of leave without pay availed by the employee or period of suspension during the entire service due to which increment was postponed" class="bold" />
+                                                <Table id="idLOPTable" fixedLayout="false" alternateRowColors="true" class="sapUiSizeCompact" mode="MultiSelect" items="{LOPModel>/}">
+                                                    <headerToolbar>
+                                                        <OverflowToolbar>
+                                                            <content>
+                                                                <ToolbarSpacer />
+                                                                <Button id="idAddLOP" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddLOPItem" />
+                                                                <Button id="idDeleteLOP" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteLOPItem" />
+                                                            </content>
+                                                        </OverflowToolbar>
+                                                    </headerToolbar>
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="Type" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="From Date" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="To Date" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="No.of Days" wrapping="true" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <ComboBox selectedKey="{LOPModel>Type}">
+                                                                    <core:Item key="Loss of Pay" text="Loss of Pay" />
+                                                                    <core:Item key="Suspension" text="Suspension" />
+                                                                </ComboBox>
+                                                                <DatePicker change="onChangedate" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>Begda}" />
+                                                                <DatePicker change="onChangedate" editable="true" displayFormat="dd/MM/yyyy" valueFormat="dd.MM.yyyy" dateValue="{LOPModel>Endda}" />
+                                                                <Input value="{LOPModel>NoDays}" editable="false" />
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </VBox>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                                <uxap:ObjectPageSubSection id="idSub4" title="Declaration">
+                                    <VBox>
+                                        <CheckBox id="idFlag1" selected="{PfLocalMDL>/Flag1}" text="{i18n>SettlementText}" class="bold" wrapping="true" visible="true" select="onChangedeclaration" />
+                                        <CheckBox id="idFlag2" selected="{PfLocalMDL>/Flag2}" text="I have submitted my pension application at process ahead" select="onchangeFlag2" />
+                                        <CheckBox id="idFlag3" selected="{PfLocalMDL>/Flag3}" text="I want to avail my PL encashment as per eligibility" />
+                                        <CheckBox id="idFlag4" selected="{PfLocalMDL>/Flag4}" text="I hereby attach the revised sanction letter for continuation of staff schematic loan after exit" />
+                                        <UploadCollection
+                                            id="UploadCollection"
+                                            maximumFilenameLength="55"
+                                            items="{path:'/'}"
+                                            maximumFileSize="10"
+                                            multiple="false"
+                                            sameFilenameAllowed="false"
+                                            instantUpload="false"
+                                            fileType="pdf,jpg,docx"
+                                            noDataDescription="Drop files or use the &quot;Add&quot; button to keep files ready for upload"
+                                            change="onChange"
+                                            fileDeleted="onFileDeleted"
+                                            filenameLengthExceed="onFilenameLengthExceed"
+                                            fileSizeExceed="onFileSizeExceed"
+                                            typeMissmatch="onTypeMissmatch"
+                                            uploadComplete="onUploadComplete"
+                                            beforeUploadStarts="onBeforeUploadStarts"
+                                            uploadEnabled="true"
+                                        >
+                                            <UploadCollectionItem documentId="" url="{Url}" mimeType="{MimeType}" fileName="{FileName}" enableEdit="false" enableDelete="true" visibleDelete="true" visibleEdit="false" selected="false" />
+                                        </UploadCollection>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+
+                        <uxap:ObjectPageSection titleUppercase="false" title="Claim History" visible="{PfLocalMDL>/DetailsVisible}">
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection>
+                                    <uxap:blocks>
+                                        <VBox>
+                                            <Panel>
+                                                <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oClaimHistoryModel>/}">
+                                                    <columns>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>ReqID}" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>ClaimRaiseDate}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="Approved PF Amount" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="Approved Gratuity Amount" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>AprovalDate}" wrapping="true" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="{i18n>Status}" />
+                                                        </Column>
+                                                        <Column minScreenWidth="Phone" demandPopin="true">
+                                                            <Text text="Request Pending with PF No." />
+                                                        </Column>
+                                                        <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                                            <Text text="Sanction Letter" wrapping="true" />
+                                                        </Column>
+                                                    </columns>
+                                                    <items>
+                                                        <ColumnListItem>
+                                                            <cells>
+                                                                <Text text="{oClaimHistoryModel>RequestId}" />
+                                                                <Text wrapping="true" text="{path: 'oClaimHistoryModel>ClaimDate', formatter: 'zterminalbenefits.model.formatter.dateFormat'}" />
+                                                                <Text text="{oClaimHistoryModel>TotalPf}" />
+                                                                <Text text="{oClaimHistoryModel>TotalGratuity}" />
+                                                                <Text wrapping="true" text="{path: 'oClaimHistoryModel>ProcessedDate', formatter: 'zterminalbenefits.model.formatter.dateFormat'}" />
+                                                                <Text text="{path: 'oClaimHistoryModel>RequestStatus', formatter: 'zterminalbenefits.model.formatter.status'}" />
+                                                                <Text text="{oClaimHistoryModel>NextApprover}" />
+                                                                <Button id="iddownload" press="onPressDownload" icon="sap-icon://download" visible="{=${oClaimHistoryModel>RequestStatus}==='A' ? true : false}" />
+
+                                                            </cells>
+                                                        </ColumnListItem>
+                                                    </items>
+                                                </Table>
+                                            </Panel>
+                                        </VBox>
+                                    </uxap:blocks>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+                <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Button text="{i18n>Previous}" icon="sap-icon://close-command-field" id="idPrevious" type="Emphasized" class="leftMargin" press="onPressPrevious" />
+                        </contentLeft>
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idNext" text="Next" type="Emphasized" press="onPressNext" icon="sap-icon://open-command-field" />
+                            <!-- <Button id="idPreview" type="Emphasized" text="{i18n>Preview}" press="onPressPreview" class="sapUiSizeCompact" /> -->
+                            <Button id="idCancel" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button id="idSave" type="Emphasized" text="{i18n>Save}" press="onPressSave" class="sapUiSizeCompact" />
+                            <Button id="idSubmit" type="Emphasized" text="{i18n>Submit}" press="onPressSubmit" class="sapUiSizeCompact" />
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

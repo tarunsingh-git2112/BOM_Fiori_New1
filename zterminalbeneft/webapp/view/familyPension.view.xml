@@ -1,0 +1,262 @@
+<mvc:View controllerName="zterminalbenefits.controller.familyPension" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns:f="sap.ui.layout.form" xmlns:uxap="sap.uxap" xmlns="sap.m" xmlns:layout="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic">
+    <App id="app">
+        <pages>
+            <Page id="page" showHeader="true" title="{oGlobalModel>/PageName}" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+                <headerContent>
+                    <Button id="idFull" type="Accept" icon="sap-icon://full-screen" press="handleFullScreen" tooltip="Enter Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button id="idExitFull" type="Accept" icon="sap-icon://exit-full-screen" press="handleExitFullScreen" tooltip="Exit Full Screen Mode" enabled="{= ${device>/system/phone} ? false : true }" />
+                    <Button type="Transparent" icon="sap-icon://decline" press="handleClose" tooltip="Close column" visible="{= ${device>/system/phone} ? true : false }" />
+                </headerContent>
+                <IconTabBar select="onChangeSection">
+                    <items>
+                        <IconTabFilter text="Application Request" key="Request" >
+                            <VBox id="idEnterPF">
+                                <f:SimpleForm
+                                    id="idPensionTypeform"
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    labelSpanXL="5"
+                                    labelSpanL="5"
+                                    labelSpanM="4"
+                                    labelSpanS="12"
+                                    adjustLabelSpan="false"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    singleContainerFullSize="false"
+                                >
+                                    <f:content>
+                                        <Label text="Employee PF No" wrapping="true" />
+                                        <Input id="idPFNo" type="Number" width="40%" maxLength="8" liveChange="onChangePernr" editable="true" placeholder="Employee PF No ..." showSuggestion="false" valueHelpRequest="onValueHelpWithSuggestionsRequested" showValueHelp="true" value="" />
+                                    </f:content>
+                                </f:SimpleForm>
+                                <VBox alignContent="Center" alignItems="Center" justifyContent="Center">
+                                    <Button id="idApply" text="Submit" press="onPressApply" type="Emphasized" class="sapUiSizeCompact" />
+                                </VBox>
+                            </VBox>
+                            <layout:HorizontalLayout id="idApplication">
+                                <f:SimpleForm
+                                    id="idDetailsform"
+                                    editable="true"
+                                    layout="ResponsiveGridLayout"
+                                    emptySpanXL="0"
+                                    emptySpanL="0"
+                                    emptySpanM="0"
+                                    emptySpanS="0"
+                                    labelSpanXL="6"
+                                    labelSpanL="6"
+                                    labelSpanM="6"
+                                    labelSpanS="6"
+                                    columnsXL="1"
+                                    columnsL="1"
+                                    columnsM="1"
+                                    class="formHiddenTitle sapUiSizeCompact"
+                                >
+                                
+                                    <f:content>
+                                        <Label required="true" text="PF No." wrapping="true" class="zwidth" />
+                                        <Input id="idPernr" required="true" class="zwdith" value="{FPLocalMDL>/Pernr}" type="Text" change="onChangePfno" editable="true" maxLength="8" />
+                                        <Label text="{i18n>DeceasedName}" wrapping="true" class="zwidth" />
+                                        <Input value="{FPLocalMDL>/PensionerName}" class="zwidth" editable="false" />
+                                        <Label text="{i18n>PensionBranch}" wrapping="true" class="zwidth" />
+                                        <Input value="{FPLocalMDL>/PensionerBranch}" class="zwidth" editable="false" />
+                                        <Label text="{i18n>AccountNo}" wrapping="true" class="zwidth" />
+                                        <Input id="idPensionAccount" value="{FPLocalMDL>/PensionerAccountNo}" editable="false" class="zwidth" />
+                                        <Label required="true" text="Date of Retirement" class="zwidth" />
+                                        <DatePicker
+                                            change="onChangedate"
+                                            class="zwidth"
+                                            editable="false"
+                                            id="idRetirementDate"
+                                            displayFormat="dd/MM/yyyy"
+                                            valueFormat="dd.MM.yyyy"
+                                            dateValue="{path: 'FPLocalMDL>/RetirementDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                                        />
+                                        <Label required="true" text="Date of Death" class="zwidth" />
+                                        <DatePicker
+                                            change="onChangedate"
+                                            class="zwidth"
+                                            id="idDeathDate"
+                                            editable="true"
+                                            dateValue="{path: 'FPLocalMDL>/PensionerDateOfDeath', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true , UTC: true}}"
+                                        />
+                                        <!-- <DatePicker
+                                            change="onChangedate"
+                                            class="zwidth"
+                                            id="idDeathDate"
+                                            editable="true"
+                                            displayFormat="dd/MM/yyyy"
+                                            valueFormat="dd.MM.yyyy"
+                                            dateValue="{path: 'FPLocalMDL>/PensionerDateOfDeath', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                                        /> -->
+                                        <Label text="Name of the Applicant" class="zwidth" />
+                                        <Input required="true" class="zwidth" id="idAppName" value="{FPLocalMDL>/ApplicantName}" liveChange="onChangeInput" />
+                                        <Label text="Full Address of Applicant" class="zwidth" />
+                                        <TextArea required="true" id="idAppAddr" class="zwidth" value="{FPLocalMDL>/ApplicantAddress}" liveChange="onChangeInput" />
+                                        <Label text="City of Applicant" class="zwidth" />
+                                        <Input required="true" id="idAppCity" class="zwidth" value="{FPLocalMDL>/ApplicantCity}" liveChange="onChangeInput" />
+                                        <Label text="Pincode of Applicant" class="zwidth" />
+                                        <Input required="true" id="idAppPin" class="zwidth" value="{FPLocalMDL>/ApplicantPincode}" maxLength="6" liveChange="onChangeInputNumber" />
+                                        <Label text="Relationship with the Pensioner" class="zwidth" />
+                                        <ComboBox id="idApprel" class="zwidth" required="true" selectedKey="{FPLocalMDL>/ApplicantRelation}">
+                                            <core:Item key="Spouse" text="Spouse" />
+                                            <core:Item key="Son" text="Son" />
+                                            <core:Item key="Daughter" text="Daughter" />
+                                            <core:Item key="Mother" text="Mother" />
+                                            <core:Item key="Father" text="Father" />
+                                            <core:Item key="Son in law" text="Son in law" />
+                                            <core:Item key="Daughter in law" text="Daughter in law" />
+                                            <core:Item key="Brother" text="Brother" />
+                                            <core:Item key="Sister" text="Sister" />
+                                        </ComboBox>
+
+                                        <Label text="Date of Birth(Applicant)" class="zwidth" />
+                                        <DatePicker
+                                            class="zwidth"
+                                            change="onChangedate"
+                                            required="true"
+                                            editable="true"
+                                            id="idAppDob"
+                                            displayFormat="dd/MM/yyyy"
+                                            valueFormat="dd.MM.yyyy"
+                                            dateValue="{path: 'FPLocalMDL>/ApplicantDateOfBirth', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'yyyy/MM/dd', strictParsing: true , UTC: true}}"
+                                        />
+                                        <Label text="Mobile Number of applicant" class="zwidth" />
+                                        <Input required="true" id="idAppMobile" class="zwidth" value="{FPLocalMDL>/ApplicantMobileNo}" maxLength="10" liveChange="onChangeInputNumber" />
+                                        <Label text="PAN number of applicant" class="zwidth" />
+                                        <Input id="idAppKYC" value="{FPLocalMDL>/ApplicantPanNo}" class="zwidth" maxLength="10" liveChange="onChangeKYC" />
+                                        <Label text="Aadhar number of applicant" class="zwidth" />
+                                        <Input id="idAppKYC1" value="{FPLocalMDL>/ApplicantAdhaarNo}" class="zwidth" maxLength="12" liveChange="onChangeKYC" />
+                                        <Label text="Email Id of applicant" class="zwidth" />
+                                        <Input id="idAppEmail" value="{FPLocalMDL>/ApplicantEmail}" class="zwidth" liveChange="onChangeEmail" />
+                                        <Label text="Family Pension Account Number" class="zwidth" />
+                                        <Input required="true" id="idAppAccount" class="zwidth" value="{FPLocalMDL>/ApplicantAccountNo}" maxLength="11" liveChange="onChangeInputNumber" />
+                                        <Label text="Family Pension Branch No" class="zwidth" />
+                                        <Input required="true" id="idAppBranchNo" class="zwidth" value="{FPLocalMDL>/ApplicantBranchNo}" maxLength="4" valueHelpOnly="true" liveChange="onChangeInputNumber" valueHelpRequest="onValueHelpWithSuggestionsRequestedBranch" showValueHelp="true" />
+                                        <Label text="Family Pension Branch Name" class="zwidth" />
+                                        <Input required="true" id="idAppBranchName" class="zwidth" value="{FPLocalMDL>/ApplicantBranchName}" liveChange="onChangeInput" />
+                                        <!-- <Label text="Family Pension Branch IFSC code" class="zwidth" />
+                                        <Input id="idAppBranchIfsc" maxLength="15" class="zwidth" value="{FPLocalMDL>/ApplicantBranchIfsc}" liveChange="onChangeInput" /> -->
+                                    </f:content>
+                                </f:SimpleForm>
+                                <FlexBox justifyContent="End" alignContent="End" alignItems="End">
+                                    <Image id="image" width="150px" height="120px" class="rightExreme">
+                                        <layoutData>
+                                            <layout:GridData indentL="20" indentM="20" indentS="20" span="L1 M1 S1" linebreakL="true" linebreakM="true" linebreakS="true" />
+                                        </layoutData>
+                                    </Image>
+                                </FlexBox>
+                            </layout:HorizontalLayout>
+
+                            <!-- <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}"> -->
+                            <Table id="UploadCollection" inset="false" class="sapUiSizeCompact" growing="true" growingThreshold="10" sticky="ColumnHeaders" items="{AttachModel>/DocumentTypes}" mode="SingleSelectLeft">
+                                <headerToolbar>
+                                    <OverflowToolbar>
+                                        <content>
+                                            <ToolbarSpacer />
+                                            <Button id="idAddAttach" text="{i18n>Add}" type="Accept" icon="sap-icon://add" press="onAddAttach" />
+                                            <Button id="idDeleteAttach" text="{i18n>Delete}" type="Reject" icon="sap-icon://delete" press="onDeleteAttach" />
+                                        </content>
+                                    </OverflowToolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column demandPopin="true" width="9em">
+                                        <Text text="Document Name" />
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text="Attachments" />
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text="File Name" />
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text="" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text id="idDocType" text="{AttachModel>DocumentType}" wrapping="true" />
+                                            <Button icon="sap-icon://attachment" id="idAttach" press="onPressAttach" enabled="{AttachModel>EnableAttach}" />
+                                            <Text text="{AttachModel>FileName}" />
+                                            <Button id="idDelete" icon="sap-icon://delete" press="onDeleteFile" enabled="{AttachModel>EnableDelete}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                            <CheckBox id="idCheckbox" text="{i18n>FPdeclaration}" wrapping="true" visible="true" />
+                        </IconTabFilter>
+                        <IconTabFilter id="idHistory" text="Request History" key="History">
+                            <Table id="idClaimHistoryTable" inset="false" class="sapUiSizeCompact" items="{oClaimHistoryModel>/}">
+                                <columns>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>ReqID}" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>ClaimRaiseDate}" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="Approved Pension Basic" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>ApprovalDate}" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>TerminalBenefitType}" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>RequestStatus}" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="Pending with PF No" wrapping="true" />
+                                    </Column>
+                                    <Column minScreenWidth="Phone" demandPopin="true">
+                                        <Text text="{i18n>RejectReason}" wrapping="true" />
+                                    </Column>
+                                    <Column demandPopin="true" minScreenWidth="Tablet" width="6em">
+                                        <Text text="Sanction Letter" wrapping="true" />
+                                    </Column>
+
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{oClaimHistoryModel>RequestId}" />
+                                            <Text text="{ path: 'oClaimHistoryModel>ProcessedDate', formatter: 'zterminalbenefits.model.formatter.dateFormat'}" />
+                                            <Text text="{path: 'oClaimHistoryModel>NetNormalPension', formatter: 'zterminalbenefits.model.formatter.zeroFormat'}" />
+                                            <!-- <Text text="{path: 'oClaimHistoryModel>LastApprovedDate',type: 'sap.ui.model.type.Date',formatOptions: {source: {pattern: 'yyyy-MM-ddTHH:mm:ss'},pattern: 'dd/MM/yyyy'}}" /> -->
+                                            <Text text="{path: 'oClaimHistoryModel>LastApprovedDate', formatter: 'zterminalbenefits.model.formatter.dateFormat'}" />
+                                            <Text text="Family Pension" />
+                                            <Text text="{path: 'oClaimHistoryModel>RequestStatus', formatter: 'zterminalbenefits.model.formatter.status'}" />
+                                            <Text text="{oClaimHistoryModel>NextApprover}" />
+                                            <Text text="{oClaimHistoryModel>RejectReason}" />
+                                            <Button id="iddownload" press="onPressDownload" icon="sap-icon://download" visible="{=${oClaimHistoryModel>RequestStatus}==='A' ? true : false}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </IconTabFilter>
+                    </items>
+                </IconTabBar>
+                <footer>
+                    <Bar design="Auto">
+                        <contentLeft>
+                            <Button text="{i18n>Previous}" type="Default" press="onPressPrevious" visible="{FPLocalMDL>/PreviousVisible}" />
+                        </contentLeft>
+                        <contentMiddle />
+                        <contentRight>
+                            <Button id="idCancel" type="Emphasized" text="{i18n>Cancel}" press="onPressCancel" class="sapUiSizeCompact" />
+                            <Button id="idSave" type="Emphasized" text="{i18n>Save}" press="onSave" class="sapUiSizeCompact" />
+                            <Button id="idSubmit" type="Emphasized" text="{i18n>Submit}" press="onSubmit" class="sapUiSizeCompact" />
+                            <!-- <Button id="idPreview" type="Emphasized" text="{i18n>Preview}" press="onPressPreview" class="sapUiSizeCompact" visible="false" /> -->
+                        </contentRight>
+                    </Bar>
+                </footer>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>

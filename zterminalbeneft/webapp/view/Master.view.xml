@@ -1,0 +1,15 @@
+<mvc:View controllerName="zterminalbenefits.controller.Master" xmlns="sap.m" xmlns:semantic="sap.m.semantic" xmlns:mvc="sap.ui.core.mvc">
+    <semantic:MasterPage id="page" title="Terminal Benefits" class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding">
+        <semantic:content>
+            <Button id="idPension"  visible="{oGlobalModel>/visible}"  type="{MainLocalMDL>/PensionBtnType}" width="100%" press="onPressPension" text="{i18n>Pension}" />
+            <!-- <Button id="idPF" type="{MainLocalMDL>/PfBtnType}" width="100%" press="onPressPF" text="{i18n>PF}" enabled="true" /> -->
+            <Button id="idGratuity"  visible="{oGlobalModel>/visible}"  type="{MainLocalMDL>/GratuityBtnType}" width="100%" press="onPressGratuity" enabled="true" text="{i18n>Gratuity}" />
+            <Button id="idLifeCertificate" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/LifeCertificateBtnType}" width="100%" press="onPressLifeCertificate" text="{i18n>LifeCertificate}" />
+            <Button id="idPPOCertificate" type="{MainLocalMDL>/PPOCertificateBtnType}" width="100%" press="onPressPPOCertificate" text="{i18n>PPOCertificate}" />
+            <Button id="idNomination" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/NominationBtnType}" width="100%" press="onPressNomination" text="Nomination" />
+            <Button id="idRetCom" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/RetireeComBtnType}" width="100%" press="onPressRetireeCom" text="Retiree Commutation" />
+            <Button id="idPLEncashonExit" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/PLExitBtnType}" width="100%" press="onPressPLEncashOnExit" text="PL Encashment on Exit" />
+            <Button id="idBPSSanction" visible="{oGlobalModel>/visible}" type="{MainLocalMDL>/BPSBtnType}" width="100%" press="onPressBPSSanction" text="BPS Sanction Letter" />
+        </semantic:content>
+    </semantic:MasterPage>
+</mvc:View>
