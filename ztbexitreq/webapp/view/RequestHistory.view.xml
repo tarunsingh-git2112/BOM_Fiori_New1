@@ -1,0 +1,216 @@
+<mvc:View controllerName="ztbexitreq.controller.RequestHistory"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:t="sap.ui.table"
+>
+    <App id="app">
+        <pages>
+            <Page id="page" 
+                showHeader="true" 
+                title="Exit Requester Application" 
+                class="sapUiSizeCompact marginBoxContent sapUiNoContentPadding"
+                busy="{ViewModel>/busyPage}"
+                busyIndicatorDelay="0"
+            >
+                <uxap:ObjectPageLayout id="ObjectPageLayout" 
+                    showTitleInHeaderContent="true" 
+                    alwaysShowContentHeader="false" 
+                    useIconTabBar="true"     
+                    preserveHeaderStateOnScroll="false" 
+                    headerContentPinnable="true" 
+                    isChildPage="true" 
+                    enableLazyLoading="false"
+                    navigate="onChangeSection"
+                >
+                    <uxap:headerTitle>
+                        <uxap:ObjectPageDynamicHeaderTitle id="ObjectPageDynamicHeaderTitle">
+                            <uxap:actions>
+                                <Button id="idSwitchUserBtn" 
+                                    text="Switch User" 
+                                    type='Transparent' 
+                                    class="sapUiSizeCompact" 
+                                    press="onPressSwitchUser" 
+                                />
+                                <Button id="idSelfUserBtn" 
+                                    text="Self" 
+                                    type='Transparent' 
+                                    class="sapUiSizeCompact" 
+                                    press="onPressSelfUser" 
+                                />
+                            </uxap:actions>
+                            <uxap:expandedHeading>
+                                <FlexBox id="FlexBox1" 
+                                    wrap="Wrap" 
+                                    fitContainer="true"  
+                                    alignItems="Center"
+                                >
+                                    <Title id="TitleName1" text="Name: {HeaderMDL>/Name}" />
+                                </FlexBox>
+                            </uxap:expandedHeading>
+                            <uxap:snappedHeading>
+                                <FlexBox id="FlexBox2" 
+                                    wrap="Wrap" 
+                                    fitContainer="true" 
+                                    alignItems="Center"
+                                >
+                                    <FlexBox id="FlexBox3" 
+                                        wrap="NoWrap" 
+                                        fitContainer="true" 
+                                        alignItems="Center" 
+                                        class="sapUiTinyMarginEnd"
+                                    >
+                                        <Title id="TitleName2" text="Name: {HeaderMDL>/Name}" />
+                                    </FlexBox>
+                                </FlexBox>
+                            </uxap:snappedHeading>
+                            <uxap:expandedContent>
+                                <Title id="TitlePF1" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:expandedContent>
+                            <uxap:snappedContent>
+                                <Title id="TitlePF2" 
+                                    text="PF Number: {HeaderMDL>/Pernr}" 
+                                    wrapping="true" 
+                                />
+                            </uxap:snappedContent>
+                        </uxap:ObjectPageDynamicHeaderTitle>
+                    </uxap:headerTitle>
+
+                    <uxap:headerContent>
+                        <FlexBox id="FlexBox4" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus1" 
+                                text="Cadre: {HeaderMDL>/CadreText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus2" 
+                                text="Department/Branch: {HeaderMDL>/BranchText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox5" justifyContent="SpaceBetween">
+                            <!-- <ObjectStatus id="ObjectStatus3" 
+                                text="Region: {HeaderMDL>/Region}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            /> -->
+                            <ObjectStatus id="ObjectStatus4" 
+                                text="Zone: {HeaderMDL>/ZoneText}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                             <ObjectStatus id="ObjectStatus5" 
+                                text="Date of Birth: {path: 'HeaderMDL>/Dob', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox6" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus6" 
+                                text="Gender: {HeaderMDL>/Gender}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                            <ObjectStatus id="ObjectStatus7" 
+                                text="Mobile Number: {HeaderMDL>/Mob}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                        <FlexBox id="FlexBox7" justifyContent="SpaceBetween">
+                            <ObjectStatus id="ObjectStatus8" 
+                                text="PAN: {HeaderMDL>/Pan}" 
+                                class="sapUiNoMarginBottom sapUiNoMarginBegin sapUiNoMarginEnd" 
+                            />
+                        </FlexBox>
+                    </uxap:headerContent>
+                    
+                    <uxap:sections>
+                        <uxap:ObjectPageSection id="ObjectPageSection"
+                            showTitle="false"
+                            titleUppercase="false"
+                            >
+                            <uxap:subSections>
+                                <uxap:ObjectPageSubSection id="ObjectPageSubSection" 
+                                    titleUppercase="false"
+                                >
+                                    <VBox >
+                                        <Bar >
+                                            <contentRight>
+                                                <Button id="idCreate" text="Create New Request" type="Emphasized" press="onPressCreate"/>
+                                            </contentRight>
+                                        </Bar>
+
+                                        <Panel>
+                                            <t:Table
+                                                id="idHistoryDetails"
+                                                rows="{HistoryMDL>/}"
+                                                class="sapUiSizeCompact"
+                                                enableSelectAll="false"
+                                                selectionMode="None"
+                                                visibleRowCount="{ViewModel>/HistoryTableLength}"
+                                                visibleRowCountMode="Fixed"
+                                                enableCellFilter="true"
+                                                selectionBehavior="RowOnly"
+                                                minAutoRowCount="10"
+                                                editable="false"
+                                                rowActionCount="1"
+                                                busy="{ViewModel>/BusyHistory}"
+                                                busyIndicatorDelay="0"
+                                                enableBusyIndicator="{ViewModel>/BusyHistory}"
+                                            >
+                                                <t:extension>
+                                                    <Title text="Request Details" />
+                                                    <OverflowToolbar />
+                                                </t:extension>
+                                                <t:columns>
+                                                    <t:Column width="15rem" autoResizable="true" sortProperty="Reqid" filterProperty="Reqid">
+                                                        <Label text="Request ID" />
+                                                        <t:template>
+                                                            <Text text="{HistoryMDL>Reqid}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="ExitReqDate" filterProperty="ExitReqDate">
+                                                        <Label text="Request Date" />
+                                                        <t:template>
+                                                            <Text text="{path: 'HistoryMDL>ExitReqDate', type: 'sap.ui.model.type.Date', formatOptions: {pattern: 'dd/MM/yyyy', strictParsing: true, UTC: true}}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="Approver" filterProperty="Approver">
+                                                        <Label text="Approver ID" />
+                                                        <t:template>
+                                                            <Text text="{path: 'HistoryMDL>Approver', formatter:'ztbexitreq.model.formatter.trimPernr'}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                    <t:Column width="10rem" autoResizable="true" sortProperty="Rqsts" filterProperty="Rqsts"> 
+                                                        <Label text="Request Status" />
+                                                        <t:template>
+                                                            <Text text="{path: 'HistoryMDL>Rqsts', formatter:'ztbexitreq.model.formatter.status'}" wrapping="false" />
+                                                        </t:template>
+                                                    </t:Column>
+                                                </t:columns>
+                                                <t:rowActionTemplate >
+                                                    <t:RowAction >
+                                                        <t:items >
+                                                            <t:RowActionItem 
+                                                                type="Navigation"
+                                                                text="Details"
+                                                                icon="sap-icon://slim-arrow-right"
+                                                                press="onPressNext"
+                                                            >
+                                                            </t:RowActionItem>
+                                                        </t:items>
+                                                    </t:RowAction>
+                                                </t:rowActionTemplate>
+                                            </t:Table>
+                                        </Panel>
+                                    </VBox>
+                                </uxap:ObjectPageSubSection>
+                            </uxap:subSections>
+                        </uxap:ObjectPageSection>
+                    </uxap:sections>
+                </uxap:ObjectPageLayout>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
